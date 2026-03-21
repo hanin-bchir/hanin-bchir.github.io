@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanin Bchir — Engineering & Creative Innovation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #faf8ff;
+            --bg-secondary: #f0ebff;
+            --bg-card: #ffffff;
+            --accent-primary: #c084fc;
+            --accent-secondary: #fb7185;
+            --accent-tertiary: #60a5fa;
+            --accent-warm: #fbbf24;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(192, 132, 252, 0.2);
+            --glow-purple: rgba(192, 132, 252, 0.3);
+            --glow-pink: rgba(251, 113, 133, 0.3);
+            --shadow-soft: rgba(192, 132, 252, 0.15);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f0a1e;
+            --bg-secondary: #1a0f2e;
+            --bg-card: #251939;
+            --accent-primary: #c084fc;
+            --accent-secondary: #fb7185;
+            --accent-tertiary: #60a5fa;
+            --accent-warm: #fbbf24;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(192, 132, 252, 0.3);
+            --glow-purple: rgba(192, 132, 252, 0.5);
+            --glow-pink: rgba(251, 113, 133, 0.5);
+            --shadow-soft: rgba(0, 0, 0, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* ===================== NAVIGATION ===================== */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1rem 0; z-index: 1000;
+            box-shadow: 0 4px 30px rgba(192,132,252,0.08);
+            transition: background-color 0.3s ease;
+        }
+        [data-theme="dark"] nav { background: rgba(15,10,30,0.92); }
+
+        nav .container {
+            max-width: 1400px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        nav .logo {
+            font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            letter-spacing: 1px;
+        }
+        nav ul { display: flex; list-style: none; gap: 2rem; flex-wrap: wrap; }
+        nav a {
+            color: var(--text-secondary); text-decoration: none; font-weight: 500;
+            font-size: 0.9rem; letter-spacing: 0.5px; transition: all 0.3s ease; position: relative;
+        }
+        nav a:hover { color: var(--accent-primary); transform: translateY(-2px); }
+        nav a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transition: width 0.3s ease;
+        }
+        nav a:hover::after { width: 100%; }
+
+        .nav-hamburger {
+            display: none; flex-direction: column; gap: 5px; cursor: pointer;
+            background: none; border: none; padding: 4px;
+        }
+        .nav-hamburger span {
+            width: 24px; height: 2px; background: var(--text-primary); transition: 0.3s;
+        }
+
+        /* ===================== THEME TOGGLE ===================== */
+        .theme-toggle {
+            position: fixed; bottom: 2rem; right: 2rem; width: 64px; height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: 3px solid var(--bg-card);
+            box-shadow: 0 8px 32px rgba(192,132,252,0.4);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            z-index: 999; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+        }
+        .theme-toggle:hover { transform: scale(1.15) rotate(180deg); }
+        .theme-icon { font-size: 1.8rem; }
+
+        /* ===================== HERO SECTION ===================== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; padding: 8rem 2rem 4rem;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, var(--glow-purple) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, var(--glow-pink) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(96,165,250,0.12) 0%, transparent 60%);
+            opacity: 0.4; animation: pulse-bg 8s ease-in-out infinite;
+        }
+        .hero::after {
+            content: ''; position: absolute; inset: 0;
+            background-image:
+                radial-gradient(circle, var(--accent-primary) 1px, transparent 1px),
+                radial-gradient(circle, var(--accent-secondary) 1px, transparent 1px);
+            background-size: 60px 60px, 90px 90px;
+            background-position: 0 0, 45px 45px;
+            opacity: 0.15; animation: float-particles 30s linear infinite;
+        }
+        @keyframes pulse-bg {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(1.04); }
+        }
+        @keyframes float-particles {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(-120px) translateX(60px); }
+        }
+
+        .hero-content {
+            max-width: 1400px; width: 100%;
+            display: grid; grid-template-columns: 1fr 1.3fr;
+            gap: 4rem; align-items: center; position: relative; z-index: 1;
+        }
+        .hero-image-container { animation: fadeInLeft 1s ease; }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .hero-image {
+            width: 100%; max-width: 460px; aspect-ratio: 3/4;
+            background: var(--bg-card); border-radius: 24px;
+            overflow: hidden; position: relative;
+            box-shadow: 0 20px 60px rgba(192,132,252,0.25), 0 10px 30px rgba(251,113,133,0.15);
+            animation: borderGlow 4s ease-in-out infinite, float-image 6s ease-in-out infinite;
+            border: 3px solid transparent;
+        }
+        .hero-image::after {
+            content: ''; position: absolute; inset: -3px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            border-radius: 24px; z-index: -1; animation: rotate-gradient 8s linear infinite;
+        }
+        @keyframes rotate-gradient { to { transform: rotate(360deg); } }
+        @keyframes float-image {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes borderGlow {
+            0%, 100% { box-shadow: 0 20px 60px rgba(192,132,252,0.25), 0 10px 30px rgba(251,113,133,0.15); }
+            50% { box-shadow: 0 25px 70px rgba(251,113,133,0.35), 0 15px 40px rgba(192,132,252,0.25); }
+        }
+        .hero-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-image::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, transparent 60%);
+            opacity: 0.08; pointer-events: none; z-index: 1;
+        }
+
+        .hero-text { animation: fadeInRight 1s ease 0.3s both; }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .hero-text .label {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;
+            color: var(--accent-primary); text-transform: uppercase; letter-spacing: 3px;
+            margin-bottom: 1rem; opacity: 0; animation: fadeIn 1s ease 0.5s forwards;
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        .hero-text h1 {
+            font-family: 'Orbitron', sans-serif; font-size: 4rem; font-weight: 900;
+            line-height: 1.1; margin-bottom: 1.2rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary), var(--accent-primary));
+            background-size: 300% 300%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            animation: gradientMove 6s ease infinite;
+        }
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-text .tagline {
+            font-size: 1.15rem; color: var(--text-secondary);
+            margin-bottom: 1.5rem; max-width: 620px; line-height: 1.7;
+        }
+
+        .hero-tags {
+            display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem;
+        }
+        .hero-tag {
+            padding: 0.45rem 1rem; border-radius: 20px; font-size: 0.78rem;
+            font-family: 'JetBrains Mono', monospace; font-weight: 500;
+            background: linear-gradient(135deg, rgba(192,132,252,0.12), rgba(251,113,133,0.08));
+            border: 1.5px solid rgba(192,132,252,0.25); color: var(--accent-primary);
+            transition: all 0.3s ease;
+        }
+        .hero-tag:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(192,132,252,0.3);
+            border-color: var(--accent-secondary);
+        }
+
+        .cta-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .cta-button {
+            display: inline-flex; align-items: center; gap: 0.7rem;
+            padding: 0.9rem 2rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white; text-decoration: none; border-radius: 50px;
+            font-weight: 600; font-size: 1rem; letter-spacing: 0.5px;
+            transition: all 0.4s ease; border: none; cursor: pointer;
+            position: relative; overflow: hidden;
+            box-shadow: 0 8px 25px var(--shadow-soft);
+        }
+        .cta-button span { position: relative; z-index: 1; }
+        .cta-button:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 16px 40px rgba(192,132,252,0.4);
+        }
+        .cta-button.secondary {
+            background: var(--bg-card); color: var(--accent-primary);
+            border: 2px solid var(--accent-primary);
+        }
+        .cta-button.secondary:hover {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white; border-color: transparent;
+        }
+
+        /* NextVerse Block */
+        .nextverse-block {
+            margin-top: 1.5rem; padding: 1.5rem; background: var(--bg-card);
+            border: 2px solid var(--border-subtle); border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(192,132,252,0.12);
+            position: relative; overflow: hidden;
+            opacity: 0; animation: fadeIn 1s ease 0.8s forwards;
+        }
+        .nextverse-block::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(192,132,252,0.08) 0%, transparent 70%);
+            animation: rotate-slow 25s linear infinite;
+        }
+        @keyframes rotate-slow { to { transform: rotate(360deg); } }
+
+        .nextverse-content {
+            position: relative; z-index: 1; display: flex; align-items: center; gap: 1.5rem;
+        }
+        .nextverse-logo {
+            width: 80px; height: 80px; flex-shrink: 0; border-radius: 16px; overflow: hidden;
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)) border-box;
+            box-shadow: 0 8px 24px rgba(192,132,252,0.25);
+        }
+        [data-theme="dark"] .nextverse-logo {
+            background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+                        linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)) border-box;
+        }
+        .nextverse-logo img { width: 100%; height: 100%; object-fit: cover; }
+        .nextverse-text h3 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.2rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 0.2rem;
+        }
+        .nextverse-text .nextverse-role {
+            color: var(--accent-secondary); font-weight: 600; font-size: 0.82rem; margin-bottom: 0.4rem;
+        }
+        .nextverse-text p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; }
+
+        /* ===================== SECTIONS COMMON ===================== */
+        section {
+            padding: 7rem 2rem; max-width: 1400px; margin: 0 auto;
+        }
+        .section-header { margin-bottom: 3.5rem; text-align: center; }
+        .section-label {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;
+            color: var(--accent-primary); text-transform: uppercase; letter-spacing: 3px;
+            margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-family: 'Orbitron', sans-serif; font-size: 2.8rem; font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-primary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .section-subtitle {
+            font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;
+        }
+
+        /* ===================== IMPACT METRICS ===================== */
+        .impact-section {
+            padding: 5rem 2rem;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .impact-section .section-inner {
+            max-width: 1400px; margin: 0 auto;
+        }
+        .impact-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem; margin-top: 3rem;
+        }
+        .impact-card {
+            background: var(--bg-card); border: 2px solid var(--border-subtle);
+            border-radius: 20px; padding: 2rem 1.5rem; text-align: center;
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            position: relative; overflow: hidden;
+            box-shadow: 0 4px 16px rgba(192,132,252,0.06);
+        }
+        .impact-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+        }
+        .impact-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 50px rgba(192,132,252,0.25);
+        }
+        .impact-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+        .impact-value {
+            font-family: 'Orbitron', sans-serif; font-size: 1.6rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 0.3rem;
+        }
+        .impact-label { color: var(--text-secondary); font-size: 0.88rem; font-weight: 500; }
+
+        /* ===================== PROJECTS ===================== */
+        .projects-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 2.5rem; margin-top: 2.5rem;
+        }
+        .project-card {
+            background: var(--bg-card); border: 2px solid var(--border-subtle);
+            border-radius: 24px; overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
+            position: relative;
+            box-shadow: 0 4px 20px rgba(192,132,252,0.08);
+        }
+        .project-card::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0; transition: opacity 0.5s ease; pointer-events: none; z-index: 0;
+        }
+        .project-card:hover::before { opacity: 0.06; }
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.01);
+            border-color: var(--accent-primary);
+            box-shadow: 0 25px 60px rgba(192,132,252,0.25), 0 10px 25px rgba(251,113,133,0.15);
+        }
+        .project-card:hover .project-gallery { transform: scale(1.03); }
+
+        .project-gallery {
+            position: relative; height: 280px; overflow: hidden;
+            background: var(--bg-secondary); transition: transform 0.5s ease;
+        }
+        .project-image {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;
+        }
+        .project-card:hover .project-image { transform: scale(1.08); }
+
+        .project-content { padding: 1.8rem; position: relative; z-index: 1; }
+        .project-header { margin-bottom: 0.8rem; }
+        .project-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 700;
+            color: var(--text-primary); margin-bottom: 0.3rem;
+        }
+        .project-hook {
+            color: var(--accent-secondary); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.8rem;
+        }
+        .project-role {
+            font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; font-style: italic;
+        }
+        .project-description {
+            color: var(--text-secondary); margin-bottom: 1.2rem; line-height: 1.7; font-size: 0.95rem;
+        }
+        .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+        .tech-tag {
+            padding: 0.4rem 0.8rem;
+            background: linear-gradient(135deg, rgba(192,132,252,0.1), rgba(251,113,133,0.08));
+            border: 1.5px solid rgba(192,132,252,0.25); border-radius: 16px;
+            font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--accent-primary);
+            transition: all 0.3s ease;
+        }
+        .tech-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(192,132,252,0.25);
+            border-color: var(--accent-secondary);
+        }
+        .project-metrics {
+            display: flex; gap: 1.2rem; padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle); flex-wrap: wrap;
+        }
+        .metric { display: flex; flex-direction: column; }
+        .metric-value {
+            font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .metric-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* ===================== HACKATHON TIMELINE ===================== */
+        .timeline-intro {
+            max-width: 700px; margin: 0 auto 3rem; text-align: center;
+            color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7;
+        }
+        .timeline {
+            position: relative; max-width: 1000px; margin: 0 auto;
+        }
+        .timeline::before {
+            content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+            width: 3px; transform: translateX(-50%);
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            border-radius: 3px;
+        }
+        .timeline-item {
+            display: flex; align-items: flex-start; margin-bottom: 3rem;
+            position: relative;
+        }
+        .timeline-item:nth-child(odd) { flex-direction: row; }
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+
+        .timeline-item:nth-child(odd) .timeline-card { margin-right: auto; margin-left: 0; }
+        .timeline-item:nth-child(even) .timeline-card { margin-left: auto; margin-right: 0; }
+
+        .timeline-card {
+            width: calc(50% - 40px); background: var(--bg-card);
+            border: 2px solid var(--border-subtle); border-radius: 20px;
+            overflow: hidden; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            box-shadow: 0 4px 16px rgba(192,132,252,0.08);
+        }
+        .timeline-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: var(--accent-primary);
+            box-shadow: 0 16px 40px rgba(192,132,252,0.2);
+        }
+        .timeline-card-img {
+            height: 180px; overflow: hidden; background: var(--bg-secondary);
+        }
+        .timeline-card-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .timeline-card:hover .timeline-card-img img { transform: scale(1.08); }
+
+        .timeline-card-body { padding: 1.4rem; }
+        .timeline-date {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+            color: var(--accent-primary); letter-spacing: 1px; margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        .timeline-card-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 700;
+            color: var(--text-primary); margin-bottom: 0.5rem;
+        }
+        .timeline-card-body p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+        .timeline-badge {
+            display: inline-block; padding: 0.25rem 0.7rem; border-radius: 10px;
+            font-size: 0.72rem; font-weight: 700; margin-top: 0.6rem;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .badge-participant {
+            background: rgba(96,165,250,0.15); color: var(--accent-tertiary);
+            border: 1px solid rgba(96,165,250,0.3);
+        }
+        .badge-organizer {
+            background: rgba(251,113,133,0.15); color: var(--accent-secondary);
+            border: 1px solid rgba(251,113,133,0.3);
+        }
+
+        .timeline-dot {
+            position: absolute; left: 50%; top: 28px;
+            width: 18px; height: 18px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: 3px solid var(--bg-primary); transform: translateX(-50%);
+            z-index: 2; box-shadow: 0 0 16px rgba(192,132,252,0.4);
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover .timeline-dot {
+            transform: translateX(-50%) scale(1.4);
+            box-shadow: 0 0 24px rgba(192,132,252,0.6);
+        }
+
+        /* ===================== LEADERSHIP ===================== */
+        .leadership-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem; margin-top: 2.5rem;
+        }
+        .leadership-card {
+            background: var(--bg-card); border: 2px solid var(--border-subtle);
+            border-radius: 20px; overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            box-shadow: 0 4px 16px rgba(192,132,252,0.08);
+        }
+        .leadership-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 50px rgba(192,132,252,0.22);
+        }
+        .leadership-card-img {
+            height: 200px; overflow: hidden; background: var(--bg-secondary);
+        }
+        .leadership-card-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .leadership-card:hover .leadership-card-img img { transform: scale(1.06); }
+        .leadership-card-body { padding: 1.6rem; }
+        .leadership-card-body h3 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.15rem; font-weight: 700;
+            color: var(--text-primary); margin-bottom: 0.5rem;
+        }
+        .leadership-card-body p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; }
+        .leadership-role-tag {
+            display: inline-block; margin-top: 0.8rem;
+            padding: 0.35rem 0.9rem; border-radius: 12px; font-size: 0.75rem;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+            background: linear-gradient(135deg, rgba(192,132,252,0.15), rgba(251,113,133,0.1));
+            color: var(--accent-primary); border: 1px solid rgba(192,132,252,0.25);
+        }
+
+        /* ===================== SKILLS ===================== */
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .skill-category {
+            background: var(--bg-card); border: 2px solid var(--border-subtle);
+            border-radius: 20px; padding: 1.8rem;
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            position: relative; box-shadow: 0 4px 16px rgba(192,132,252,0.06);
+        }
+        .skill-category::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0; border-radius: 20px; transition: opacity 0.4s ease;
+        }
+        .skill-category:hover::before { opacity: 0.06; }
+        .skill-category:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(192,132,252,0.2);
+        }
+        .skill-category-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1.15rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.7rem;
+            position: relative; z-index: 1;
+        }
+        .skill-category-icon { font-size: 1.4rem; }
+        .skill-list { list-style: none; position: relative; z-index: 1; }
+        .skill-list li {
+            padding: 0.5rem 0; color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-subtle); font-size: 0.92rem;
+        }
+        .skill-list li:last-child { border-bottom: none; }
+
+        /* ===================== CERTIFICATIONS ===================== */
+        /* uses same skill-category styles */
+
+        /* ===================== ABOUT ===================== */
+        .about-content {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start;
+        }
+        .about-text { color: var(--text-secondary); line-height: 1.8; }
+        .about-text p { margin-bottom: 1.3rem; }
+        .about-text strong { color: var(--accent-primary); font-weight: 700; }
+
+        .about-highlights {
+            background: var(--bg-card); border: 2px solid var(--border-subtle);
+            border-radius: 20px; padding: 1.8rem;
+            box-shadow: 0 4px 16px rgba(192,132,252,0.08);
+        }
+        .highlight-item { padding: 1.2rem 0; border-bottom: 1px solid var(--border-subtle); }
+        .highlight-item:last-child { border-bottom: none; }
+        .highlight-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1rem;
+            color: var(--text-primary); margin-bottom: 0.4rem;
+        }
+        .highlight-desc { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* ===================== ACHIEVEMENTS ===================== */
+        .achievements-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        .achievement-card {
+            background: var(--bg-card); border: 2px solid var(--border-subtle);
+            border-radius: 20px; padding: 1.8rem; text-align: center;
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            position: relative; overflow: hidden;
+            box-shadow: 0 4px 16px rgba(192,132,252,0.06);
+        }
+        .achievement-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+        }
+        .achievement-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: var(--accent-primary);
+            box-shadow: 0 16px 40px rgba(192,132,252,0.22);
+        }
+        .achievement-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+        .achievement-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1rem;
+            color: var(--text-primary); margin-bottom: 0.4rem;
+        }
+        .achievement-desc { color: var(--text-secondary); font-size: 0.88rem; }
+
+        /* ===================== SIGHT AMBASSADOR ===================== */
+        .sight-section {
+            padding: 6rem 2rem;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative; overflow: hidden;
+        }
+        .sight-section::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(96,165,250,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 50%, rgba(192,132,252,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .sight-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .sight-hero {
+            display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem;
+            align-items: center; margin-bottom: 3rem;
+        }
+        .sight-hero-img {
+            border-radius: 24px; overflow: hidden; height: 340px;
+            border: 2px solid var(--border-subtle);
+            box-shadow: 0 12px 40px rgba(192,132,252,0.15);
+            background: var(--bg-card);
+        }
+        .sight-hero-img img { width: 100%; height: 100%; object-fit: cover; }
+        .sight-hero-text h3 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sight-badge {
+            display: inline-block; padding: 0.4rem 1.2rem; border-radius: 20px;
+            font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white; margin-bottom: 1.2rem;
+            box-shadow: 0 4px 16px rgba(192,132,252,0.3);
+        }
+        .sight-hero-text p { color: var(--text-secondary); line-height: 1.8; font-size: 0.98rem; margin-bottom: 1rem; }
+
+        .sight-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem; margin-top: 2rem;
+        }
+        .sight-card {
+            background: var(--bg-card); border: 2px solid var(--border-subtle);
+            border-radius: 20px; padding: 1.8rem;
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            position: relative; overflow: hidden;
+            box-shadow: 0 4px 16px rgba(192,132,252,0.06);
+        }
+        .sight-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent-tertiary), var(--accent-primary), var(--accent-secondary));
+        }
+        .sight-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 14px 36px rgba(192,132,252,0.2);
+        }
+        .sight-card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+        .sight-card h4 {
+            font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 700;
+            color: var(--text-primary); margin-bottom: 0.5rem;
+        }
+        .sight-card p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; }
+
+        .sight-values {
+            display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2.5rem;
+            justify-content: center;
+        }
+        .sight-value-tag {
+            padding: 0.5rem 1.2rem; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 600;
+            background: linear-gradient(135deg, rgba(96,165,250,0.12), rgba(192,132,252,0.08));
+            border: 1.5px solid rgba(96,165,250,0.25); color: var(--accent-tertiary);
+            transition: all 0.3s ease;
+        }
+        .sight-value-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(96,165,250,0.2);
+            border-color: var(--accent-primary); color: var(--accent-primary);
+        }
+
+        /* ===================== LEADERSHIP & VISION ===================== */
+        .lv-section { position: relative; }
+        .lv-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+        .lv-card {
+            background: var(--bg-card); border: 2px solid var(--border-subtle);
+            border-radius: 24px; overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            box-shadow: 0 4px 20px rgba(192,132,252,0.08);
+        }
+        .lv-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 50px rgba(192,132,252,0.22);
+        }
+        .lv-card-img {
+            height: 220px; overflow: hidden; background: var(--bg-secondary);
+        }
+        .lv-card-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .lv-card:hover .lv-card-img img { transform: scale(1.06); }
+        .lv-card-body { padding: 1.8rem; }
+        .lv-card-body h3 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700;
+            color: var(--text-primary); margin-bottom: 0.6rem;
+        }
+        .lv-card-body p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; }
+        .lv-role-badge {
+            display: inline-block; margin-top: 1rem;
+            padding: 0.35rem 1rem; border-radius: 14px; font-size: 0.75rem;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+            background: linear-gradient(135deg, rgba(192,132,252,0.15), rgba(251,113,133,0.1));
+            color: var(--accent-primary); border: 1px solid rgba(192,132,252,0.25);
+        }
+
+        .lv-vision-banner {
+            background: var(--bg-card); border: 2px solid var(--border-subtle);
+            border-radius: 24px; padding: 3rem;
+            text-align: center; position: relative; overflow: hidden;
+            box-shadow: 0 8px 30px rgba(192,132,252,0.1);
+        }
+        .lv-vision-banner::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(192,132,252,0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(251,113,133,0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .lv-vision-banner h3 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 900;
+            margin-bottom: 1rem; position: relative; z-index: 1;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .lv-vision-banner p {
+            color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8;
+            max-width: 700px; margin: 0 auto; position: relative; z-index: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .sight-hero { grid-template-columns: 1fr; }
+            .sight-hero-img { height: 250px; }
+            .lv-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ===================== VISION ===================== */
+        .vision-section {
+            padding: 6rem 2rem;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+        .vision-section .vision-inner { max-width: 800px; margin: 0 auto; }
+        .vision-quote {
+            font-size: 1.5rem; font-weight: 500; color: var(--text-primary);
+            line-height: 1.6; margin-bottom: 1.5rem; font-style: italic;
+        }
+        .vision-quote::before { content: '\201C'; font-size: 3rem; color: var(--accent-primary); line-height: 0; vertical-align: -0.5rem; margin-right: 0.2rem; }
+        .vision-body { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; }
+
+        /* ===================== CONTACT ===================== */
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+        .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+        .contact-item {
+            display: flex; align-items: center; gap: 1.2rem; padding: 1.3rem;
+            background: var(--bg-card); border: 2px solid var(--border-subtle);
+            border-radius: 16px; transition: all 0.4s ease;
+            box-shadow: 0 4px 12px rgba(192,132,252,0.06);
+        }
+        .contact-item:hover {
+            border-color: var(--accent-primary); transform: translateX(8px);
+            box-shadow: 0 8px 24px rgba(192,132,252,0.18);
+        }
+        .contact-icon { font-size: 1.8rem; }
+        .contact-details { flex: 1; }
+        .contact-label {
+            font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 0.2rem;
+        }
+        .contact-value { color: var(--text-primary); font-size: 1.05rem; }
+        .contact-value a {
+            color: var(--text-primary); text-decoration: none; transition: color 0.3s;
+        }
+        .contact-value a:hover { color: var(--accent-primary); }
+
+        .contact-actions { display: flex; flex-direction: column; gap: 1.2rem; justify-content: center; }
+        .contact-button {
+            display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+            padding: 1.1rem 1.8rem; background: var(--bg-card);
+            border: 2px solid var(--accent-primary); color: var(--accent-primary);
+            text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 1rem;
+            transition: all 0.4s ease; box-shadow: 0 4px 12px rgba(192,132,252,0.08);
+        }
+        .contact-button:hover {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white; transform: translateY(-4px); border-color: transparent;
+            box-shadow: 0 12px 30px rgba(192,132,252,0.3);
+        }
+        .contact-button.primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white; border: none;
+        }
+        .contact-button.primary:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 16px 40px rgba(192,132,252,0.4);
+        }
+
+        /* ===================== FOOTER ===================== */
+        footer {
+            background: var(--bg-secondary); border-top: 2px solid var(--border-subtle);
+            padding: 2.5rem 2rem; text-align: center;
+        }
+        .footer-content { max-width: 1400px; margin: 0 auto; }
+        .footer-text { color: var(--text-secondary); margin-bottom: 0.8rem; }
+        .footer-links { display: flex; justify-content: center; gap: 2rem; margin-top: 1rem; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; transition: all 0.3s; }
+        .footer-links a:hover { color: var(--accent-primary); }
+
+        /* ===================== SCROLL ANIMATIONS ===================== */
+        .fade-in-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        .stagger-6 { transition-delay: 0.6s; }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media (max-width: 1024px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-image { margin: 0 auto; }
+            .hero-tags { justify-content: center; }
+            .cta-buttons { justify-content: center; }
+            .about-content, .contact-content { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .timeline::before { left: 24px; }
+            .timeline-item, .timeline-item:nth-child(even) { flex-direction: row; }
+            .timeline-card, .timeline-item:nth-child(even) .timeline-card {
+                width: calc(100% - 60px); margin-left: 60px !important; margin-right: 0 !important;
+            }
+            .timeline-dot, .timeline-item:nth-child(even) .timeline-dot {
+                left: 24px;
+            }
+        }
+        @media (max-width: 768px) {
+            nav ul.nav-open { display: flex; }
+            nav ul {
+                display: none; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: var(--bg-card);
+                padding: 1.5rem 2rem; gap: 1rem;
+                border-bottom: 1px solid var(--border-subtle);
+                box-shadow: 0 8px 24px var(--shadow-soft);
+            }
+            .nav-hamburger { display: flex; }
+            .hero-text h1 { font-size: 2.6rem; }
+            .section-title { font-size: 2rem; }
+            section { padding: 5rem 1.2rem; }
+            .skills-grid, .achievements-grid, .leadership-grid { grid-template-columns: 1fr; }
+            .impact-grid { grid-template-columns: repeat(2, 1fr); }
+            .vision-quote { font-size: 1.2rem; }
+        }
+        @media (max-width: 480px) {
+            .hero-text h1 { font-size: 2rem; }
+            .impact-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Placeholder for missing images */
+        .img-placeholder {
+            width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(192,132,252,0.1), rgba(251,113,133,0.08));
+            color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav>
+    <div class="container">
+        <div class="logo">HB_</div>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul id="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#hackathons">Hackathons</a></li>
+            <li><a href="#sight">SIGHT</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Theme Toggle -->
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+    <span class="theme-icon" id="themeIcon">🌙</span>
+</button>
+
+<!-- ===================== HERO ===================== -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <div class="hero-image-container">
+            <div class="hero-image">
+                <img src="hero-photo.jpg" alt="Hanin Bchir" id="heroPhoto">
+            </div>
+        </div>
+        <div class="hero-text">
+            <div class="label">Engineering Student · AI Builder · Creative Technologist</div>
+            <h1>Hanin Bchir</h1>
+            <p class="tagline">Engineering student in Computer Science passionate about building intelligent systems, designing immersive digital experiences, and transforming ideas into impactful technology. From AI-powered platforms and smart systems to award-winning game development and hackathon innovations — I create solutions that combine engineering, creativity, and real-world impact.</p>
+
+            <div class="hero-tags">
+                <span class="hero-tag">Artificial Intelligence</span>
+                <span class="hero-tag">Game Development</span>
+                <span class="hero-tag">Innovation & Hackathons</span>
+                <span class="hero-tag">Digital Strategy</span>
+                <span class="hero-tag">Entrepreneurship</span>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="https://www.linkedin.com/in/haninbchir-engineer" target="_blank" class="cta-button">
+                    <span>Connect on LinkedIn</span><span>→</span>
+                </a>
+                <a href="#projects" class="cta-button secondary">
+                    <span>View Projects</span>
+                </a>
+            </div>
+
+            <div class="nextverse-block">
+                <div class="nextverse-content">
+                    <div class="nextverse-logo">
+                        <img src="nextverse-logo.png" alt="NextVerse Logo" id="nextverseLogo">
+                    </div>
+                    <div class="nextverse-text">
+                        <h3>NextVerse</h3>
+                        <div class="nextverse-role">Co-Founder & Technical Lead</div>
+                        <p>A student-founded initiative pushing beyond the classroom — transforming technology into a playground for creativity, innovation, and problem-solving through game development, software projects, and collaborative ventures.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== IMPACT METRICS ===================== -->
+<div class="impact-section">
+    <div class="section-inner">
+        <div class="section-header fade-in-up">
+            <div class="section-label">At a Glance</div>
+            <h2 class="section-title">Impact & Highlights</h2>
+        </div>
+        <div class="impact-grid">
+            <div class="impact-card fade-in-up stagger-1">
+                <div class="impact-icon">🏆</div>
+                <div class="impact-value">4+</div>
+                <div class="impact-label">Awards Won</div>
+            </div>
+            <div class="impact-card fade-in-up stagger-2">
+                <div class="impact-icon">🚀</div>
+                <div class="impact-value">13+</div>
+                <div class="impact-label">Tech Projects</div>
+            </div>
+            <div class="impact-card fade-in-up stagger-3">
+                <div class="impact-icon">💡</div>
+                <div class="impact-value">6+</div>
+                <div class="impact-label">Hackathons Joined</div>
+            </div>
+            <div class="impact-card fade-in-up stagger-4">
+                <div class="impact-icon">🎤</div>
+                <div class="impact-value">1</div>
+                <div class="impact-label">Hackathon Organized</div>
+            </div>
+            <div class="impact-card fade-in-up stagger-5">
+                <div class="impact-icon">🌍</div>
+                <div class="impact-value">IEEE</div>
+                <div class="impact-label">& UNESCO Initiatives</div>
+            </div>
+            <div class="impact-card fade-in-up stagger-6">
+                <div class="impact-icon">💼</div>
+                <div class="impact-value">Active</div>
+                <div class="impact-label">Freelance Creative Work</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== PROJECTS ===================== -->
+<section id="projects">
+    <div class="section-header fade-in-up">
+        <div class="section-label">Portfolio</div>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">From award-winning games to AI-powered systems — explore my journey through code, creativity, and innovation.</p>
+    </div>
+
+    <div class="projects-grid">
+
+        <!-- Project: NEURO -->
+        <div class="project-card fade-in-up stagger-1">
+            <div class="project-gallery">
+                <img src="project-neuro.jpg" alt="NEURO Game" class="project-image">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">NEURO</h3>
+                        <p class="project-hook">Award-winning 2D game exploring hope through pixel-art storytelling</p>
+                    </div>
+                </div>
+                <p class="project-role">Role: Game Developer & Creative Lead | Team: NextVerse</p>
+                <p class="project-description">A futuristic 2D digital game built from scratch using C and SDL 1.2, featuring immersive pixel-art environments, custom game mechanics, collision detection, and narrative-driven level design. Also produced the award-winning trailer.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">C</span>
+                    <span class="tech-tag">SDL 1.2</span>
+                    <span class="tech-tag">Pixel Art</span>
+                    <span class="tech-tag">Game Design</span>
+                    <span class="tech-tag">Videography</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><div class="metric-value">🥇 1st</div><div class="metric-label">Best Game (GD3)</div></div>
+                    <div class="metric"><div class="metric-value">🥇 1st</div><div class="metric-label">National Challenge</div></div>
+                    <div class="metric"><div class="metric-value">🏆 Best</div><div class="metric-label">Trailer Award</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project: NextVerse Investigation Game -->
+        <div class="project-card fade-in-up stagger-2">
+            <div class="project-gallery">
+                <img src="project-nextverse-game.jpg" alt="NextVerse AI Investigation Game" class="project-image">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">NextVerse — AI Investigation Game</h3>
+                        <p class="project-hook">Immersive investigative game with branching narratives and AI dialogue</p>
+                    </div>
+                </div>
+                <p class="project-role">Role: Game Designer & Creative Director | Team: NextVerse</p>
+                <p class="project-description">An immersive investigative game where the player controls a robot solving the mysterious disappearance of a president. Features interactive dialogue systems, multiple suspects, branching storylines, and puzzle-solving mechanics driven by narrative gameplay.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Game Design</span>
+                    <span class="tech-tag">Dialogue Systems</span>
+                    <span class="tech-tag">Interactive Story</span>
+                    <span class="tech-tag">Puzzle Mechanics</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><div class="metric-value">🏆 Best</div><div class="metric-label">Video Game Award</div></div>
+                    <div class="metric"><div class="metric-value">🥈 2nd</div><div class="metric-label">Best Project Award</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project: NeoDrive -->
+        <div class="project-card fade-in-up stagger-1">
+            <div class="project-gallery">
+                <img src="project-neodrive.jpg" alt="NeoDrive Smart Car" class="project-image">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">NeoDrive</h3>
+                        <p class="project-hook">AI-powered smart car system with real-time driver monitoring</p>
+                    </div>
+                </div>
+                <p class="project-role">Role: AI & System Developer / Presentation Lead | Team: NextVerse</p>
+                <p class="project-description">A smart car prototype combining computer vision, driver monitoring, and predictive AI. Uses external cameras for obstacle detection and internal monitoring for driver fatigue analysis, with a web dashboard for real-time feeds and safety alerts.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Computer Vision</span>
+                    <span class="tech-tag">YOLO</span>
+                    <span class="tech-tag">LSTM</span>
+                    <span class="tech-tag">Web Dashboard</span>
+                    <span class="tech-tag">IoT</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><div class="metric-value">Exceptional</div><div class="metric-label">Jury Feedback</div></div>
+                    <div class="metric"><div class="metric-value">Advanced</div><div class="metric-label">1st Year Project</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project: Smart Driving School -->
+        <div class="project-card fade-in-up stagger-2">
+            <div class="project-gallery">
+                <img src="project-driving-school.jpg" alt="Smart Driving School Platform" class="project-image">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">Smart Driving School Platform</h3>
+                        <p class="project-hook">Modernizing driving school management with digital tools</p>
+                    </div>
+                </div>
+                <p class="project-role">Role: System Architect & Designer</p>
+                <p class="project-description">A digital platform designed to modernize driving school management in Tunisia. Connects students with instructors, organizes lessons, and simplifies scheduling and communication. Designed with a 26-table Oracle database architecture.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">System Architecture</span>
+                    <span class="tech-tag">Oracle 11g</span>
+                    <span class="tech-tag">UX/UI Design</span>
+                    <span class="tech-tag">Merise MCD</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><div class="metric-value">26</div><div class="metric-label">Database Tables</div></div>
+                    <div class="metric"><div class="metric-value">5</div><div class="metric-label">Core Modules</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project: TrashBot -->
+        <div class="project-card fade-in-up stagger-1">
+            <div class="project-gallery">
+                <img src="project-trashbot.jpg" alt="TrashBot Recycling System" class="project-image">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">TrashBot (Rascalni)</h3>
+                        <p class="project-hook">Gamified smart recycling system for schools</p>
+                    </div>
+                </div>
+                <p class="project-role">Role: Concept Designer (AI + IoT + Gamification) | Event: GREENOVATION</p>
+                <p class="project-description">An AI-powered recycling system for primary schools that identifies plastic waste, sorts items automatically, and rewards students with digital points through a gamified mobile interface — encouraging sustainable habits through technology.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">IoT</span>
+                    <span class="tech-tag">Camera Detection</span>
+                    <span class="tech-tag">Gamification</span>
+                    <span class="tech-tag">Sustainability</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><div class="metric-value">Education</div><div class="metric-label">Impact Focus</div></div>
+                    <div class="metric"><div class="metric-value">Green Tech</div><div class="metric-label">Innovation</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project: YallaBuy -->
+        <div class="project-card fade-in-up stagger-2">
+            <div class="project-gallery">
+                <img src="project-yallabuy.jpg" alt="YallaBuy E-Commerce" class="project-image">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">YallaBuy</h3>
+                        <p class="project-hook">E-commerce platform for Tunisian businesses</p>
+                    </div>
+                </div>
+                <p class="project-role">Role: Full-Stack Developer & Project Owner</p>
+                <p class="project-description">A comprehensive marketplace using MVC architecture with PHP, JavaScript, HTML, and CSS. Features user authentication, product management, business dashboards, cart systems, and filtering. Future: Flutter/React Native mobile app.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">PHP</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">MVC</span>
+                    <span class="tech-tag">Git</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><div class="metric-value">In Progress</div><div class="metric-label">Development</div></div>
+                    <div class="metric"><div class="metric-value">Local Impact</div><div class="metric-label">Mission</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project: Movie Recommender -->
+        <div class="project-card fade-in-up stagger-1">
+            <div class="project-gallery">
+                <img src="project-movie-recommender.jpg" alt="Smart Movie Recommender" class="project-image">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">Smart Movie Recommender</h3>
+                        <p class="project-hook">Intelligent Python CLI suggesting films by mood & preferences</p>
+                    </div>
+                </div>
+                <p class="project-role">Role: Python Developer</p>
+                <p class="project-description">A console-based recommendation system that filters and ranks movies based on user mood, genre preferences, release dates, and ratings. Uses custom filtering algorithms and provides direct links to trailers.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Algorithms</span>
+                    <span class="tech-tag">CLI Design</span>
+                    <span class="tech-tag">Data Structures</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><div class="metric-value">Smart</div><div class="metric-label">Filtering Logic</div></div>
+                    <div class="metric"><div class="metric-value">User-First</div><div class="metric-label">Design</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project: Social Media / Digital Content -->
+        <div class="project-card fade-in-up stagger-2">
+            <div class="project-gallery">
+                <img src="project-digital-content.jpg" alt="Digital Content & Social Media" class="project-image">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">Digital Content & Social Media</h3>
+                        <p class="project-hook">Full-service creative work driving measurable business growth</p>
+                    </div>
+                </div>
+                <p class="project-role">Role: Digital Media Manager | Clients: Chic Chicken & others</p>
+                <p class="project-description">Creative digital work helping businesses improve their online presence through poster design, video editing, content strategy, and social media management. Managed end-to-end campaigns including daily video production and automated messaging systems.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Poster Design</span>
+                    <span class="tech-tag">Video Editing</span>
+                    <span class="tech-tag">Content Strategy</span>
+                    <span class="tech-tag">Meta Business</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><div class="metric-value">2x Sales</div><div class="metric-label">in 1 Week</div></div>
+                    <div class="metric"><div class="metric-value">74K+</div><div class="metric-label">IG Views</div></div>
+                    <div class="metric"><div class="metric-value">3.3K</div><div class="metric-label">Total Followers</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project: H.J Medical Platform -->
+        <div class="project-card fade-in-up stagger-1">
+            <div class="project-gallery">
+                <img src="project-hj-medical.jpg" alt="H.J Inclusive Medical Communication Platform" class="project-image">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">H.J — Medical Communication Platform</h3>
+                        <p class="project-hook">Inclusive platform breaking barriers between deaf patients and healthcare professionals</p>
+                    </div>
+                </div>
+                <p class="project-role">Role: Full-Stack Developer & UX Designer | Hackathon Project</p>
+                <p class="project-description">An innovative web application designed to enable seamless communication between deaf or hard-of-hearing patients and healthcare professionals in Tunisia. Supports three user profiles: patients who read/write, those who speak but can't hear, and sign-language-only users. Features a visual medical keyboard with color-coded buttons linked to sign language videos, AI-powered gesture interpretation via Google Gemini, volunteer support with WebRTC video calls, digital medical ID cards, and a community space for inclusive events.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Tailwind CSS</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">WebRTC</span>
+                    <span class="tech-tag">Web Speech API</span>
+                    <span class="tech-tag">Google Gemini AI</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><div class="metric-value">Accessibility</div><div class="metric-label">WCAG Standards</div></div>
+                    <div class="metric"><div class="metric-value">3 Profiles</div><div class="metric-label">User Modes</div></div>
+                    <div class="metric"><div class="metric-value">AI + NLP</div><div class="metric-label">Gesture & Speech</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project: SAVI -->
+        <div class="project-card fade-in-up stagger-2">
+            <div class="project-gallery">
+                <img src="project-savi.jpg" alt="SAVI Smart Water Intelligence" class="project-image">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">SAVI — Smart Water Intelligence</h3>
+                        <p class="project-hook">Intelligent water management through real-time monitoring and AI</p>
+                    </div>
+                </div>
+                <p class="project-role">Role: Solution Designer & Innovator | Water-Focused Hackathon</p>
+                <p class="project-description">An intelligent water management solution developed during a water-focused hackathon, addressing water waste through real-time monitoring, leak detection, consumption analysis, and adaptive AI-driven decision-making. The system optimizes water distribution using data-driven insights aligned with sustainability goals.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">IoT Concepts</span>
+                    <span class="tech-tag">AI Analytics</span>
+                    <span class="tech-tag">System Design</span>
+                    <span class="tech-tag">Sustainability</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><div class="metric-value">Water</div><div class="metric-label">Conservation</div></div>
+                    <div class="metric"><div class="metric-value">Real-Time</div><div class="metric-label">Monitoring</div></div>
+                    <div class="metric"><div class="metric-value">Impact</div><div class="metric-label">Sustainability</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project: SAKANI -->
+        <div class="project-card fade-in-up stagger-1">
+            <div class="project-gallery">
+                <img src="project-sakani.jpg" alt="SAKANI Student Housing Ecosystem" class="project-image">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">SAKANI — Student Housing Ecosystem</h3>
+                        <p class="project-hook">Smart ecosystem for student accommodation, matching, and cost intelligence</p>
+                    </div>
+                </div>
+                <p class="project-role">Role: Product Designer & Developer | WeHack Hackathon</p>
+                <p class="project-description">An innovative concept to transform the student housing experience — helping students find housing, match with compatible roommates based on lifestyle and interests, estimate real living costs, and manage shared daily life through chore distribution and personalized dashboards for a more stable and productive environment.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Product Design</span>
+                    <span class="tech-tag">UX Research</span>
+                    <span class="tech-tag">Smart Matching</span>
+                    <span class="tech-tag">Cost Analytics</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><div class="metric-value">Student</div><div class="metric-label">Focused</div></div>
+                    <div class="metric"><div class="metric-value">Smart</div><div class="metric-label">Roommate Matching</div></div>
+                    <div class="metric"><div class="metric-value">WeHack</div><div class="metric-label">Hackathon</div></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== HACKATHON TIMELINE ===================== -->
+<section id="hackathons">
+    <div class="section-header fade-in-up">
+        <div class="section-label">Innovation Journey</div>
+        <h2 class="section-title">Hackathons & Competitions</h2>
+    </div>
+    <p class="timeline-intro fade-in-up">Hackathons play a major role in developing innovation skills, teamwork, and rapid prototyping. All participations were done with the <strong style="color:var(--accent-primary)">NextVerse team</strong> — building, learning, and competing together.</p>
+
+    <div class="timeline">
+
+        <!-- 1 -->
+        <div class="timeline-item fade-in-up">
+            <div class="timeline-card">
+                <div class="timeline-card-img"><img src="hackathon-novagreen.jpg" alt="NovaGreen Hackathon"></div>
+                <div class="timeline-card-body">
+                    <div class="timeline-date">29 NOV 2024</div>
+                    <h4 class="timeline-card-title">NovaGreen Hackathon</h4>
+                    <p>Collaborated on sustainability-focused innovation solutions, addressing environmental challenges through creative technology.</p>
+                    <span class="timeline-badge badge-participant">Participant</span>
+                </div>
+            </div>
+            <div class="timeline-dot"></div>
+        </div>
+
+        <!-- 2 -->
+        <div class="timeline-item fade-in-up">
+            <div class="timeline-card">
+                <div class="timeline-card-img"><img src="hackathon-ieeextreme.jpg" alt="IEEE Xtreme"></div>
+                <div class="timeline-card-body">
+                    <div class="timeline-date">24 OCT 2025</div>
+                    <h4 class="timeline-card-title">IEEE Xtreme</h4>
+                    <p>Participated in the global IEEE competitive programming challenge, solving algorithmic and technical problems under pressure.</p>
+                    <span class="timeline-badge badge-participant">Participant</span>
+                </div>
+            </div>
+            <div class="timeline-dot"></div>
+        </div>
+
+        <!-- 3 -->
+        <div class="timeline-item fade-in-up">
+            <div class="timeline-card">
+                <div class="timeline-card-img"><img src="hackathon-insight.jpg" alt="INSIGHT Hackathon"></div>
+                <div class="timeline-card-body">
+                    <div class="timeline-date">29 NOV 2025</div>
+                    <h4 class="timeline-card-title">INSIGHT Hackathon (IEEE)</h4>
+                    <p>Organized this hackathon with IEEE — contributing to event coordination and supporting participants throughout the innovation competition.</p>
+                    <span class="timeline-badge badge-organizer">Organizer</span>
+                </div>
+            </div>
+            <div class="timeline-dot"></div>
+        </div>
+
+        <!-- 4 -->
+        <div class="timeline-item fade-in-up">
+            <div class="timeline-card">
+                <div class="timeline-card-img"><img src="hackathon-hydro.jpg" alt="HydroHackathon"></div>
+                <div class="timeline-card-body">
+                    <div class="timeline-date">13 DEC 2025</div>
+                    <h4 class="timeline-card-title">HydroHackathon</h4>
+                    <p>Worked on technological solutions addressing water and environmental challenges — innovation for a sustainable future.</p>
+                    <span class="timeline-badge badge-participant">Participant</span>
+                </div>
+            </div>
+            <div class="timeline-dot"></div>
+        </div>
+
+        <!-- 5 -->
+        <div class="timeline-item fade-in-up">
+            <div class="timeline-card">
+                <div class="timeline-card-img"><img src="hackathon-maratech.jpg" alt="MaraTech Hackathon"></div>
+                <div class="timeline-card-body">
+                    <div class="timeline-date">06 FEB 2026</div>
+                    <h4 class="timeline-card-title">MaraTech Hackathon</h4>
+                    <p>Developed innovative ideas and prototypes under intense time constraints — rapid innovation at its best.</p>
+                    <span class="timeline-badge badge-participant">Participant</span>
+                </div>
+            </div>
+            <div class="timeline-dot"></div>
+        </div>
+
+        <!-- 6 -->
+        <div class="timeline-item fade-in-up">
+            <div class="timeline-card">
+                <div class="timeline-card-img"><img src="hackathon-wehack.jpg" alt="WeHack Hackathon"></div>
+                <div class="timeline-card-body">
+                    <div class="timeline-date">11 FEB 2026</div>
+                    <h4 class="timeline-card-title">WeHack Hackathon</h4>
+                    <p>Competed in a fast-paced innovation environment focused on solving real-world technological challenges.</p>
+                    <span class="timeline-badge badge-participant">Participant</span>
+                </div>
+            </div>
+            <div class="timeline-dot"></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== IEEE SIGHT AMBASSADOR ===================== -->
+<div class="sight-section" id="sight">
+    <div class="sight-inner">
+        <div class="section-header fade-in-up">
+            <div class="section-label">Humanitarian Technology</div>
+            <h2 class="section-title">IEEE SIGHT Ambassador</h2>
+            <p class="section-subtitle">Technology for Humanity — Connecting engineering with real-world impact.</p>
+        </div>
+
+        <div class="sight-hero fade-in-up">
+            <div class="sight-hero-img">
+                <img src="sight-ambassador-hero.jpg" alt="IEEE SIGHT Ambassador">
+            </div>
+            <div class="sight-hero-text">
+                <span class="sight-badge">IEEE SIGHT Ambassador</span>
+                <h3>Technology That Serves People</h3>
+                <p>Being selected as an IEEE SIGHT (Special Interest Group on Humanitarian Technology) Ambassador in collaboration with UNESCO represents a commitment to using technology as a tool for positive societal impact. Through this role, I engage in initiatives that aim to address real-world challenges by combining engineering, innovation, and community-driven solutions.</p>
+                <p>IEEE SIGHT is a global initiative that focuses on applying technology to solve humanitarian challenges, particularly in underserved communities. It encourages engineers and students to design solutions that improve quality of life and promote sustainable development.</p>
+            </div>
+        </div>
+
+        <div class="sight-grid">
+            <div class="sight-card fade-in-up stagger-1">
+                <div class="sight-card-icon">🤝</div>
+                <h4>Raising Awareness</h4>
+                <p>Contributing to raising awareness about humanitarian technology and promoting the development of impactful solutions that go beyond technical performance.</p>
+            </div>
+            <div class="sight-card fade-in-up stagger-2">
+                <div class="sight-card-icon">🌱</div>
+                <h4>Community Engagement</h4>
+                <p>Engaging with students and communities to encourage innovation focused on real human needs — participating in sessions and initiatives that bridge engineering with societal challenges.</p>
+            </div>
+            <div class="sight-card fade-in-up stagger-3">
+                <div class="sight-card-icon">💡</div>
+                <h4>Social Impact Projects</h4>
+                <p>Promoting social impact projects and encouraging students to think about technology differently — as a force for education, healthcare, sustainability, and accessibility.</p>
+            </div>
+            <div class="sight-card fade-in-up stagger-4">
+                <div class="sight-card-icon">⚖️</div>
+                <h4>Why This Role Matters</h4>
+                <p>This role shifts the perspective of technology from being purely technical to being meaningful and impactful. It highlights the responsibility of engineers to design solutions that address real societal issues. Innovation should not only be advanced — but inclusive, ethical, and beneficial to communities.</p>
+            </div>
+        </div>
+
+        <div class="sight-values fade-in-up">
+            <span class="sight-value-tag">Human-Centered Innovation</span>
+            <span class="sight-value-tag">Social Impact</span>
+            <span class="sight-value-tag">Sustainable Development</span>
+            <span class="sight-value-tag">Community-Driven Solutions</span>
+            <span class="sight-value-tag">Ethical Use of Technology</span>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== LEADERSHIP & VISION ===================== -->
+<section id="leadership" class="lv-section">
+    <div class="section-header fade-in-up">
+        <div class="section-label">Leading with Purpose</div>
+        <h2 class="section-title">Leadership & Vision</h2>
+        <p class="section-subtitle">Building communities, organizing events, and shaping the future through technology and innovation.</p>
+    </div>
+
+    <div class="lv-grid">
+        <div class="lv-card fade-in-up stagger-1">
+            <div class="lv-card-img">
+                <img src="leadership-ieee-chairwoman.jpg" alt="IEEE Student Branch Chairwoman">
+            </div>
+            <div class="lv-card-body">
+                <h3>IEEE Student Branch — Chairwoman</h3>
+                <p>As Chairwoman of the IEEE Student Branch, I lead initiatives that empower students in engineering and technology through workshops, hackathons, and collaborative projects. My role involves organizing events, guiding teams, and creating opportunities for students to develop both technical and leadership skills in a dynamic, innovation-driven environment.</p>
+                <span class="lv-role-badge">Chairwoman — IEEE SB ESPRIM</span>
+            </div>
+        </div>
+
+        <div class="lv-card fade-in-up stagger-2">
+            <div class="lv-card-img">
+                <img src="leadership-sight-role.jpg" alt="IEEE SIGHT Ambassador">
+            </div>
+            <div class="lv-card-body">
+                <h3>IEEE SIGHT Ambassador</h3>
+                <p>As an IEEE SIGHT Ambassador, I contribute to promoting technology for humanitarian impact. This role focuses on encouraging solutions that address real-world challenges and support communities through innovation, sustainability, and responsible engineering.</p>
+                <span class="lv-role-badge">Ambassador — IEEE SIGHT Tunisia</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="lv-vision-banner fade-in-up">
+        <h3>My Vision</h3>
+        <p>My vision is to build technology that goes beyond functionality and creates real impact. I aim to combine engineering, creativity, and innovation to develop solutions that improve lives, empower communities, and shape a more sustainable and intelligent future.</p>
+    </div>
+</section>
+
+<!-- ===================== CERTIFICATIONS ===================== -->
+<section id="certifications" style="padding-top: 4rem;">
+    <div class="section-header fade-in-up">
+        <div class="section-label">Credentials</div>
+        <h2 class="section-title">Certifications</h2>
+    </div>
+    <div class="skills-grid">
+        <div class="skill-category fade-in-up stagger-1">
+            <h3 class="skill-category-title"><span class="skill-category-icon">🐍</span> GoMyCode — Python</h3>
+            <ul class="skill-list">
+                <li>Certified in Python Programming</li>
+                <li>Capstone: Smart Movie Recommender System</li>
+                <li>CLI applications & filtering algorithms</li>
+            </ul>
+        </div>
+        <div class="skill-category fade-in-up stagger-2">
+            <h3 class="skill-category-title"><span class="skill-category-icon">⚡</span> IEEE — C Programming</h3>
+            <ul class="skill-list">
+                <li>Certified in C Programming by IEEE</li>
+                <li>Low-level programming & memory management</li>
+                <li>Game development with SDL</li>
+            </ul>
+        </div>
+        <div class="skill-category fade-in-up stagger-3">
+            <h3 class="skill-category-title"><span class="skill-category-icon">⚡</span> IEEE — Python</h3>
+            <ul class="skill-list">
+                <li>Certified in Python by IEEE</li>
+                <li>Data structures & algorithms</li>
+                <li>Object-oriented programming</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills">
+    <div class="section-header fade-in-up">
+        <div class="section-label">Expertise</div>
+        <h2 class="section-title">Skills & Tools</h2>
+    </div>
+
+    <div class="skills-grid">
+        <div class="skill-category fade-in-up stagger-1">
+            <h3 class="skill-category-title"><span class="skill-category-icon">💻</span> Technical Skills</h3>
+            <ul class="skill-list">
+                <li>Python & AI fundamentals</li>
+                <li>C / SDL 1.2 — Game Programming</li>
+                <li>PHP, JavaScript, HTML, CSS</li>
+                <li>System architecture & API integration</li>
+                <li>Database design (Oracle, SQL)</li>
+                <li>Git & GitHub</li>
+            </ul>
+        </div>
+        <div class="skill-category fade-in-up stagger-2">
+            <h3 class="skill-category-title"><span class="skill-category-icon">🎮</span> Game Development</h3>
+            <ul class="skill-list">
+                <li>SDL 1.2 (rendering, sprites, animations)</li>
+                <li>Game loop & collision detection</li>
+                <li>Pixel-art design & integration</li>
+                <li>Narrative design & dialogue systems</li>
+                <li>Level progression & puzzle mechanics</li>
+            </ul>
+        </div>
+        <div class="skill-category fade-in-up stagger-3">
+            <h3 class="skill-category-title"><span class="skill-category-icon">🤖</span> AI & IoT</h3>
+            <ul class="skill-list">
+                <li>Computer vision (OpenCV, YOLO concepts)</li>
+                <li>LSTM & predictive models</li>
+                <li>IoT system thinking</li>
+                <li>Gamification design</li>
+                <li>UX/UI prototyping</li>
+            </ul>
+        </div>
+        <div class="skill-category fade-in-up stagger-4">
+            <h3 class="skill-category-title"><span class="skill-category-icon">🎨</span> Creative Skills</h3>
+            <ul class="skill-list">
+                <li>Poster design (Canva)</li>
+                <li>Video editing & trailer production</li>
+                <li>Storytelling & content creation</li>
+                <li>Social media strategy</li>
+                <li>Brand building & community growth</li>
+            </ul>
+        </div>
+        <div class="skill-category fade-in-up stagger-5">
+            <h3 class="skill-category-title"><span class="skill-category-icon">🚀</span> Professional Skills</h3>
+            <ul class="skill-list">
+                <li>Technical pitching & presentation</li>
+                <li>Leadership & team management</li>
+                <li>Project management</li>
+                <li>Innovation strategy</li>
+                <li>Event coordination</li>
+            </ul>
+        </div>
+        <div class="skill-category fade-in-up stagger-6">
+            <h3 class="skill-category-title"><span class="skill-category-icon">🛠️</span> Tools & Platforms</h3>
+            <ul class="skill-list">
+                <li>Canva, Figma (design)</li>
+                <li>Meta Business Suite</li>
+                <li>VS Code, Development IDEs</li>
+                <li>Git & GitHub</li>
+                <li>Oracle, SQL Developer</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+    <div class="section-header fade-in-up">
+        <div class="section-label">Background</div>
+        <h2 class="section-title">About Me</h2>
+    </div>
+
+    <div class="about-content">
+        <div class="about-text fade-in-up stagger-1">
+            <p>I'm a <strong>Computer Science engineering student</strong> and <strong>co-founder of NextVerse</strong>, driven by the intersection of technology, creativity, and innovation. My journey spans game development, AI systems, digital marketing, and web development — always with a focus on building experiences that matter.</p>
+            <p><strong>NextVerse</strong> is a student-founded initiative created by two passionate IT students with a vision to go beyond the classroom. We see technology as more than a field of study — it's our playground for creativity, innovation, and problem-solving.</p>
+            <p>As <strong>Chairwoman of IEEE SB ESPRIM</strong> and <strong>IEEE SIGHT Ambassador</strong>, I contribute to workshops, hackathons, and community events, fostering knowledge sharing and hands-on learning at a national and global level.</p>
+            <p>I'm currently seeking opportunities to collaborate on innovative projects where technology meets creativity — whether it's building intelligent systems, crafting immersive experiences, or driving digital transformation.</p>
+        </div>
+
+        <div class="about-highlights fade-in-up stagger-2">
+            <div class="highlight-item">
+                <h4 class="highlight-title">🚀 Co-founder of NextVerse</h4>
+                <p class="highlight-desc">Student-founded initiative pushing beyond the classroom through game dev, software projects, and hackathons</p>
+            </div>
+            <div class="highlight-item">
+                <h4 class="highlight-title">🎓 ESPRIT Engineering Student</h4>
+                <p class="highlight-desc">Computer Science student with strong foundation in mathematics, engineering, and innovation</p>
+            </div>
+            <div class="highlight-item">
+                <h4 class="highlight-title">📜 Certified Developer</h4>
+                <p class="highlight-desc">Python (GoMyCode) | C & Python (IEEE)</p>
+            </div>
+            <div class="highlight-item">
+                <h4 class="highlight-title">⚡ IEEE Chairwoman & SIGHT Ambassador</h4>
+                <p class="highlight-desc">Leading innovation initiatives, organizing hackathons, and promoting humanitarian tech solutions</p>
+            </div>
+            <div class="highlight-item">
+                <h4 class="highlight-title">💼 Freelance Experience</h4>
+                <p class="highlight-desc">Delivered digital marketing & content creation services for multiple local businesses</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== ACHIEVEMENTS ===================== -->
+<section id="achievements">
+    <div class="section-header fade-in-up">
+        <div class="section-label">Recognition</div>
+        <h2 class="section-title">Achievements & Awards</h2>
+    </div>
+    <div class="achievements-grid">
+        <div class="achievement-card fade-in-up stagger-1">
+            <div class="achievement-icon">🥇</div>
+            <h3 class="achievement-title">1st Place — Best Video Game</h3>
+            <p class="achievement-desc">NEURO Game at GD3 Monastir</p>
+        </div>
+        <div class="achievement-card fade-in-up stagger-2">
+            <div class="achievement-icon">🥈</div>
+            <h3 class="achievement-title">2nd Place — Best Project</h3>
+            <p class="achievement-desc">GD3 Monastir Regional Event</p>
+        </div>
+        <div class="achievement-card fade-in-up stagger-3">
+            <div class="achievement-icon">🥇</div>
+            <h3 class="achievement-title">1st Place — National Challenge</h3>
+            <p class="achievement-desc">National Game Development Competition</p>
+        </div>
+        <div class="achievement-card fade-in-up stagger-4">
+            <div class="achievement-icon">🏆</div>
+            <h3 class="achievement-title">Best Video Game Trailer</h3>
+            <p class="achievement-desc">GD3 Creative Excellence Award</p>
+        </div>
+        <div class="achievement-card fade-in-up stagger-5">
+            <div class="achievement-icon">⚡</div>
+            <h3 class="achievement-title">IEEE Chairwoman</h3>
+            <p class="achievement-desc">Leading SB ESPRIM & organizing hackathons</p>
+        </div>
+        <div class="achievement-card fade-in-up stagger-6">
+            <div class="achievement-icon">📈</div>
+            <h3 class="achievement-title">Client Success — 2x Sales</h3>
+            <p class="achievement-desc">Doubled sales in 1 week via digital strategy</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+    <div class="section-header fade-in-up">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-subtitle">Open to collaborations, freelance projects, and innovative opportunities in technology and creative development.</p>
+    </div>
+
+    <div class="contact-content">
+        <div class="contact-info fade-in-up stagger-1">
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <div class="contact-details">
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value"><a href="mailto:hanin.bchir@esprim.tn">hanin.bchir@esprim.tn</a></div>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-details">
+                    <div class="contact-label">Phone</div>
+                    <div class="contact-value"><a href="tel:+21620081727">+216 20 081 727</a></div>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">💻</div>
+                <div class="contact-details">
+                    <div class="contact-label">GitHub</div>
+                    <div class="contact-value"><a href="https://github.com/hanin-bchir" target="_blank">hanin-bchir</a></div>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">🔗</div>
+                <div class="contact-details">
+                    <div class="contact-label">LinkedIn</div>
+                    <div class="contact-value"><a href="https://www.linkedin.com/in/haninbchir-engineer" target="_blank">haninbchir-engineer</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-actions fade-in-up stagger-2">
+            <a href="https://github.com/hanin-bchir/cv-hanin-bchir" target="_blank" class="contact-button primary">
+                <span>📄</span><span>View CV on GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/haninbchir-engineer" target="_blank" class="contact-button">
+                <span>💼</span><span>LinkedIn Profile</span>
+            </a>
+            <a href="https://github.com/hanin-bchir" target="_blank" class="contact-button">
+                <span>💻</span><span>GitHub Portfolio</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+    <div class="footer-content">
+        <p class="footer-text">Designed & Built by Hanin Bchir © 2026</p>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/haninbchir-engineer" target="_blank">LinkedIn</a>
+            <a href="https://github.com/hanin-bchir" target="_blank">GitHub</a>
+            <a href="mailto:hanin.bchir@esprim.tn">Email</a>
+            <a href="#home">Back to Top ↑</a>
+        </div>
+    </div>
+</footer>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const html = document.documentElement;
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', currentTheme);
+    themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+
+    themeToggle.addEventListener('click', () => {
+        const curr = html.getAttribute('data-theme');
+        const next = curr === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Mobile Nav
+    const hamburger = document.getElementById('navHamburger');
+    const navMenu = document.getElementById('navMenu');
+    hamburger.addEventListener('click', () => navMenu.classList.toggle('nav-open'));
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('nav-open')));
+
+    // Smooth Scroll
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const navH = document.querySelector('nav').offsetHeight;
+                window.scrollTo({ top: target.offsetTop - navH, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+    // Image Placeholder Fallback
+    document.querySelectorAll('img').forEach(img => {
+        img.onerror = function() {
+            this.style.display = 'none';
+            const ph = document.createElement('div');
+            ph.className = 'img-placeholder';
+            ph.textContent = this.alt || 'Image Placeholder';
+            this.parentElement.appendChild(ph);
+        };
+    });
+
+    // Nav shrink on scroll
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 100) {
+            nav.style.padding = '0.7rem 0';
+        } else {
+            nav.style.padding = '1rem 0';
+        }
+    });
+</script>
+</body>
+</html>
