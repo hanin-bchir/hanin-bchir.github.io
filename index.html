@@ -1204,20 +1204,25 @@ nav ul li a.active{color:var(--accent-primary);font-weight:600;}
 [data-theme="dark"] .pm-status{color:#8ab6f9;}
 
 /* ---- modal ---- */
-.pmodal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:1.1rem;}
+.pmodal{position:fixed;inset:0;height:100%;height:100dvh;z-index:2000;display:none;
+  align-items:center;justify-content:center;padding:1.1rem;}
 .pmodal.open{display:flex;}
 .pmodal-bg{position:absolute;inset:0;background:rgba(15,10,30,.72);backdrop-filter:blur(9px);animation:fadeBg .3s ease;}
 @keyframes fadeBg{from{opacity:0}to{opacity:1}}
-.pmodal-box{position:relative;z-index:2;width:min(760px,100%);max-height:88vh;overflow-y:auto;
+.pmodal-box{position:relative;z-index:2;width:min(760px,100%);max-height:88vh;max-height:88dvh;
+  display:flex;flex-direction:column;overflow:hidden;
   background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:26px;
   box-shadow:0 40px 110px -34px rgba(0,0,0,.55);animation:popIn .38s cubic-bezier(.2,.9,.3,1);}
+.pmodal-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
 @keyframes popIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
 .pmodal-hero{position:relative;aspect-ratio:16/8;overflow:hidden;
   background:linear-gradient(135deg,var(--glow-purple),var(--glow-pink));}
 .pmodal-hero img{width:100%;height:100%;object-fit:cover;}
-.pmodal-close{position:absolute;top:.9rem;right:.9rem;z-index:4;width:40px;height:40px;border-radius:50%;
+.pmodal-close{position:absolute;top:.9rem;right:.9rem;z-index:6;width:44px;height:44px;border-radius:50%;
   cursor:pointer;border:1px solid var(--border-subtle);background:var(--bg-card);color:var(--text-primary);
-  display:grid;place-items:center;font-size:1.15rem;line-height:1;transition:all .3s;}
+  display:grid;place-items:center;font-size:1.15rem;line-height:1;transition:all .3s;
+  box-shadow:0 6px 18px -6px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;}
+.pmodal-close *{pointer-events:none;}
 .pmodal-close:hover{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));
   color:#fff;transform:rotate(90deg);}
 .pmodal-body{padding:1.8rem clamp(1.2rem,3.4vw,2.2rem) 2.2rem;}
@@ -1297,8 +1302,10 @@ section[id],div[id]{scroll-margin-top:84px;}
   .role-card{padding:1.35rem 1.2rem;}
   .icon-badge{width:42px;height:42px;font-size:20px;}
   .pmodal{padding:0;align-items:flex-end;}
-  .pmodal-box{max-height:92vh;border-radius:24px 24px 0 0;width:100%;}
-  .pmodal-body{padding:1.4rem 1.2rem 2rem;}
+  .pmodal-box{max-height:90vh;max-height:90dvh;border-radius:24px 24px 0 0;width:100%;}
+  .pmodal-hero{aspect-ratio:16/9;}
+  .pmodal-close{top:.7rem;right:.7rem;width:46px;height:46px;}
+  .pmodal-body{padding:1.4rem 1.2rem calc(2rem + env(safe-area-inset-bottom));}
   .pmodal-body h3{font-size:1.1rem;}
   /* comfortable tap targets everywhere */
   nav ul li a,.filter-btn,.contact-button,.cta-button,.footer-links a{min-height:44px;
@@ -2158,6 +2165,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 <div class="pmodal-bg" data-close></div>
 <div class="pmodal-box">
 <button class="pmodal-close" data-close aria-label="Close"><svg class="ico" style="width:18px;height:18px"><use href="#i-x"/></svg></button>
+<div class="pmodal-scroll">
 <div class="pmodal-hero" id="pmHero"></div>
 <div class="pmodal-body">
 <h3 id="pmTitle"></h3>
@@ -2166,6 +2174,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 <p id="pmDesc"></p>
 <ul id="pmList"></ul>
 <div class="project-tech" id="pmTech"></div>
+</div>
 </div>
 </div>
 </div>
@@ -2312,12 +2321,46 @@ function openProject(id){
   document.getElementById('pmDesc').innerHTML=p.desc;
   document.getElementById('pmList').innerHTML=p.points.map(t=>`<li>${t}</li>`).join('');
   document.getElementById('pmTech').innerHTML=p.tech.map(t=>`<span class="tech-tag">${t}</span>`).join('');
-  pmodal.classList.add('open'); document.body.style.overflow='hidden';
+  const sc=pmodal.querySelector('.pmodal-scroll'); if(sc) sc.scrollTop=0;
+  pmodal.classList.add('open'); lockScroll();
 }
-function closeProject(){pmodal.classList.remove('open');document.body.style.overflow='';}
+/* iOS-safe body scroll lock: freezing the page prevents the sheet
+   from appearing shifted when the browser toolbar collapses. */
+let __lockY=0, __locked=false;
+function lockScroll(){
+  if(__locked) return;
+  __lockY=window.scrollY||window.pageYOffset||0;
+  document.body.style.position='fixed';
+  document.body.style.top=(-__lockY)+'px';
+  document.body.style.left='0';
+  document.body.style.right='0';
+  document.body.style.width='100%';
+  document.body.style.overflow='hidden';
+  __locked=true;
+}
+function unlockScroll(){
+  if(!__locked) return;
+  document.body.style.position='';
+  document.body.style.top='';
+  document.body.style.left='';
+  document.body.style.right='';
+  document.body.style.width='';
+  document.body.style.overflow='';
+  __locked=false;
+  /* restore instantly — smooth scrolling would visibly glide the page back */
+  const prev=document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior='auto';
+  window.scrollTo(0,__lockY);
+  document.documentElement.style.scrollBehavior=prev;
+}
+function closeProject(){
+  if(!pmodal.classList.contains('open')) return;
+  pmodal.classList.remove('open'); unlockScroll();
+}
 grid.addEventListener('click',e=>{const c=e.target.closest('.project-card');if(c)openProject(c.dataset.id);});
 grid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.project-card');if(c){e.preventDefault();openProject(c.dataset.id);}}});
-pmodal.addEventListener('click',e=>{if(e.target.hasAttribute('data-close'))closeProject();});
+/* closest() so taps landing on the icon inside the button still close it */
+pmodal.addEventListener('click',e=>{if(e.target.closest('[data-close]')){e.preventDefault();closeProject();}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProject();});
 
 /* ---------- THEME (light default, remembered) ---------- */
