@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf8ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>Hanin Bchir — Engineering & Creative Innovation</title>
+<meta name="claude:search" content="Personal portfolio website of Hanin Bchir, a computer engineering student in Monastir, Tunisia. Light lilac and pink gradient cards with a dark mode, current roles, filterable projects with pop-up details, a hackathon and congress timeline, IEEE leadership, awards, certifications, skills and contact.">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -1167,6 +1171,11 @@ nav ul li a.active{color:var(--accent-primary);font-weight:600;}
 .role-list li::before{content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;
   background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));}
 
+.sight-link{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:50px;margin-top:.4rem;padding:.7rem 1.6rem;border-radius:30px;background:#7e22ce;color:#fff;font:600 1.02rem 'Outfit',sans-serif;text-decoration:none;text-align:center;transition:background .25s;}
+.sight-link:hover{background:#6b21a8;color:#fff;}.sight-link:focus-visible{outline:3px solid #c084fc;outline-offset:3px;}
+@media (max-width:700px){.sight-link{width:100%;}}
+.roles-done-head{margin-top:3.5rem;}.roles-done{max-width:792px;}.roles-done .role-when{color:var(--text-primary);font-size:.72rem;}
+
 /* ---- project filters ---- */
 .filters{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin:0 auto 2.6rem;max-width:900px;}
 .filter-btn{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;
@@ -1178,8 +1187,12 @@ nav ul li a.active{color:var(--accent-primary);font-weight:600;}
   color:#fff;border-color:transparent;box-shadow:0 10px 26px -12px var(--glow-purple);}
 .project-card{cursor:pointer;}
 .project-card.is-hidden{display:none;}
-.project-open{margin-top:1.1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:1.4px;
-  text-transform:uppercase;color:var(--accent-primary);display:inline-flex;align-items:center;gap:.4rem;}
+.project-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;}
+.project-open,.project-play{display:inline-flex;align-items:center;gap:.5rem;min-height:42px;padding:.55rem 1.1rem;
+  border-radius:30px;font-family:'Outfit',sans-serif;font-size:1rem;font-weight:600;line-height:1.2;}
+.project-open{color:#5b21b6;background:rgba(192,132,252,.16);border:1.5px solid #a855f7;}
+.project-play{color:#fff;background:#7e22ce;border:1.5px solid #7e22ce;}
+[data-theme="dark"] .project-open{color:#f3e8ff;border-color:#c084fc;}
 .project-open .arw{transition:transform .3s ease;}
 .project-card:hover .project-open .arw{transform:translateX(5px);}
 .project-card:focus-visible{outline:2px solid var(--accent-primary);outline-offset:4px;}
@@ -1202,6 +1215,14 @@ nav ul li a.active{color:var(--accent-primary);font-weight:600;}
   padding:.5rem .9rem;border-radius:12px;
   background:rgba(96,165,250,.10);border:1px solid rgba(96,165,250,.35);color:var(--accent-tertiary);}
 [data-theme="dark"] .pm-status{color:#8ab6f9;}
+
+/* ---- project video ---- */
+.pmodal-hero.has-video{aspect-ratio:auto;padding-top:62px;background:#1a0f2e;}
+.pmodal-hero.has-video::before{content:'Project video';position:absolute;left:1.3rem;top:0;line-height:62px;
+  font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:600;color:#fff;}
+.pm-video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;}
+.pm-watch{display:inline-block;margin-bottom:1.2rem;font-weight:600;font-size:1rem;color:#7e22ce;text-underline-offset:.2em;}
+[data-theme="dark"] .pm-watch{color:#d8b4fe;}
 
 /* ---- modal ---- */
 .pmodal{position:fixed;inset:0;height:100%;height:100dvh;z-index:2000;display:none;
@@ -1280,6 +1301,81 @@ nav ul li a.active{color:var(--accent-primary);font-weight:600;}
 #toTop.show{opacity:1;pointer-events:auto;transform:none;}
 #toTop:hover{box-shadow:0 18px 38px -14px var(--glow-purple);transform:translateY(-3px);}
 
+/* ---- pictures are always shown whole: a blurred copy fills any space left around them ---- */
+.badge-winner{background:rgba(251,191,36,.2);color:#92400e;border:1px solid rgba(217,119,6,.45);}
+[data-theme="dark"] .badge-winner{color:#fcd34d;}
+.project-card .project-gallery,.timeline-card .timeline-card-img,.lv-card .lv-card-img,.sight-hero .sight-hero-img,.pmodal-hero:not(.has-video){
+  position:relative;height:auto;overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate;}
+.project-card .project-gallery,.pmodal-hero:not(.has-video){aspect-ratio:3/2;}
+.lv-card .lv-card-img{aspect-ratio:1/1;}
+.whole::before{content:'';position:absolute;inset:-24px;z-index:-1;background:var(--pic) center/cover;filter:blur(18px);opacity:.55;}
+.project-card .project-gallery img,.lv-card .lv-card-img img,.pmodal-hero:not(.has-video) img{width:100%;height:100%;object-fit:contain;}
+.timeline-card .timeline-card-img img{width:100%;height:auto;max-height:500px;object-fit:contain;display:block;}
+.sight-hero .sight-hero-img img{width:100%;height:auto;object-fit:contain;display:block;}
+.project-card:hover .project-image,.project-card:hover .project-gallery,.timeline-card:hover .timeline-card-img img,.lv-card:hover .lv-card-img img{transform:none;}
+.project-content .win-ribbon,.project-content .stage-ribbon{position:static;margin:0 .4rem .8rem 0;box-shadow:none;font-size:.78rem;letter-spacing:.3px;text-transform:none;font-family:'Outfit',sans-serif;}
+.project-content .stage-ribbon{color:#1d4ed8;background:rgba(96,165,250,.14);}
+[data-theme="dark"] .project-content .stage-ribbon{color:#bfdbfe;background:rgba(96,165,250,.18);}
+.timeline-card .img-placeholder,.lv-card .img-placeholder{min-height:180px;}
+
+/* ---- international internship: short card, details in a window ---- */
+.otk-card{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.35fr 1fr;border-radius:28px;overflow:hidden;cursor:pointer;
+  background:#24104a;color:#fff;box-shadow:0 30px 70px -30px rgba(88,28,135,.65);}
+.otk-main{padding:clamp(1.7rem,4vw,3.4rem);}
+.otk-card p{color:#e4d8fb;font-size:1.1rem;line-height:1.6;}
+.otk-card .otk-where{color:#f9a8d4;font-weight:600;margin-bottom:.8rem;}
+.otk-card h3{font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,3.1vw,2.4rem);line-height:1.25;font-weight:700;margin-bottom:1rem;text-wrap:balance;}
+.otk-btn{display:inline-flex;align-items:center;gap:.7rem;margin:1.7rem 0 1.1rem;min-height:58px;padding:.8rem 2rem;border:0;border-radius:40px;background:#fff;color:#5b21b6;
+  font:700 1.15rem 'Outfit',sans-serif;cursor:pointer;transition:background .25s,color .25s;}
+.otk-btn span{transition:transform .25s;}.otk-card:hover .otk-btn{background:#fbcfe8;}.otk-card:hover .otk-btn span{transform:translateX(5px);}
+.otk-btn:focus-visible{outline:3px solid #f9a8d4;outline-offset:4px;}
+.otk-card .otk-by{font-size:1rem;}
+.otk-result{display:flex;flex-direction:column;justify-content:center;padding:clamp(1.7rem,3.6vw,3rem);background:linear-gradient(135deg,#c084fc,#fb7185);}
+.otk-card .otk-result p{color:#24104a;font-weight:600;}
+.otk-jump{display:flex;align-items:center;gap:clamp(.6rem,1.4vw,1.1rem);margin:.5rem 0 .7rem;font-family:'Orbitron',sans-serif;color:#24104a;line-height:1;white-space:nowrap;}
+.otk-jump b{font-size:clamp(1.8rem,3vw,2.5rem);}.otk-jump b.up{font-size:clamp(2.9rem,5.4vw,4.6rem);color:#fff;}.otk-jump span{font-size:1.7rem;}
+.otk-box{width:min(1040px,100%);}
+.otk-box .otk{border:0;border-radius:0;max-width:none;box-shadow:none;}
+.otk-box .otk-head{padding-right:4.6rem;}
+@media (max-width:800px){.otk-card{grid-template-columns:1fr;border-radius:22px;}.otk-btn{width:100%;justify-content:center;}.otk-card .otk-by{text-align:center;}}
+
+
+.otk{background:var(--bg-card);border:2px solid var(--border-subtle);border-radius:28px;overflow:hidden;max-width:1200px;margin:0 auto;box-shadow:0 26px 60px -34px var(--shadow-soft);
+  --deep:#7e22ce;--rose:#be185d;}
+[data-theme="dark"] .otk{--deep:#d8b4fe;--rose:#fda4af;}
+.otk p{color:var(--text-secondary);font-size:1.02rem;line-height:1.7;}.otk p+p{margin-top:.8rem;}
+.otk-head{padding:clamp(1.6rem,4vw,3rem);background:linear-gradient(135deg,rgba(192,132,252,.24),rgba(251,113,133,.14));}
+.otk-head h3{font-family:'Orbitron',sans-serif;font-size:clamp(1.25rem,2.7vw,1.9rem);line-height:1.3;color:var(--text-primary);margin-bottom:1rem;}
+.otk .otk-lead{font-size:clamp(1.05rem,1.7vw,1.3rem);line-height:1.6;color:var(--text-primary);max-width:62ch;}
+.otk-block{padding:clamp(1.4rem,3.4vw,2.4rem) clamp(1.3rem,4vw,3rem);border-top:1px solid var(--border-subtle);}
+.otk-title{font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:700;color:var(--text-primary);margin-bottom:1.1rem;}
+.otk-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;}
+.otk-steps h4{font-size:1.1rem;margin:.8rem 0 .2rem;color:var(--text-primary);}
+.otk-status{margin-top:1.7rem;}
+.otk-status span{display:inline-block;margin:.2rem .35rem .2rem 0;padding:.2rem .75rem;border-radius:20px;font-size:.92rem;font-weight:600;color:var(--deep);border:1.5px solid currentColor;}
+.otk-status .miss{color:var(--rose);border-style:dashed;}
+.otk-two{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1.8rem,4vw,3.4rem);}
+.otk-chart h5{font-size:1rem;font-weight:600;color:var(--text-primary);margin:1.2rem 0 .5rem;}.otk-chart h5:first-child{margin-top:0;}
+.otk-bar{display:grid;grid-template-columns:11.5rem 1fr 3.4rem;align-items:center;gap:.8rem;margin-bottom:.5rem;color:var(--text-secondary);}
+.otk-track{height:20px;border-radius:10px;background:rgba(148,163,184,.2);overflow:hidden;}
+.otk-track i{display:block;height:100%;border-radius:10px;}.otk-track .a{background:#fb7185;}.otk-track .b{background:#9333ea;}
+.otk-bar b{color:var(--text-primary);text-align:right;font-size:1.1rem;}
+.otk .otk-note{margin-top:1.1rem;font-weight:500;color:var(--text-primary);}
+.otk-figs{display:grid;gap:1.1rem;}
+.otk-figs div{display:grid;grid-template-columns:7.2rem 1fr;gap:1rem;align-items:center;color:var(--text-secondary);}
+.otk-figs b{font-family:'Orbitron',sans-serif;font-size:2.3rem;line-height:1;color:var(--deep);}
+.otk-tags{display:flex;flex-wrap:wrap;gap:.6rem;}
+.otk-tags span{padding:.4rem 1rem;border-radius:20px;font-weight:600;font-size:.95rem;color:var(--deep);background:rgba(192,132,252,.15);}
+.otk-rec{display:flex;align-items:center;gap:1.2rem;padding:1.6rem clamp(1.3rem,4vw,3rem);background:rgba(251,191,36,.13);border-top:1px solid var(--border-subtle);}
+.otk-rec>div{flex:1;}.otk-rec h4{font-size:1.15rem;color:var(--text-primary);}.otk-rec p{font-size:.98rem;}
+.otk-rec a{flex:none;padding:.65rem 1.3rem;border-radius:30px;background:#7e22ce;color:#fff;font-weight:600;text-decoration:none;}.otk-rec a:hover{background:#5b21b6;}
+@media (max-width:900px){.otk-steps{grid-template-columns:1fr 1fr;}.otk-two{grid-template-columns:1fr;}}
+@media (max-width:600px){.otk-steps{grid-template-columns:1fr;gap:1.2rem;}.otk-steps li{display:grid;grid-template-columns:auto 1fr;gap:0 1rem;}.otk-steps .icon-badge{grid-row:span 2;}.otk-steps h4{margin:0;}
+  .otk-bar{grid-template-columns:1fr auto;gap:.2rem .8rem;}.otk-bar span{grid-column:1/-1;}
+  .otk-figs div{grid-template-columns:5.6rem 1fr;}.otk-figs b{font-size:1.8rem;}
+  .otk-rec{flex-wrap:wrap;}.otk-rec>div{flex:1 1 60%;}}
+@media (min-width:901px) and (max-width:1240px){nav ul{gap:1.1rem;}}
+
 /* ---- generic anchor offset so headings clear the fixed nav ---- */
 section[id],div[id]{scroll-margin-top:84px;}
 
@@ -1342,6 +1438,261 @@ section[id],div[id]{scroll-margin-top:84px;}
   .fade-in-up{opacity:1 !important;transform:none !important;}
 }
 
+
+/* ============================================================
+   PHONES — shorter page, readable text, nothing covering it
+   (the computer version is not affected by this block)
+   ============================================================ */
+.ev-more,.ev-hint,.tabs,.fold-prev,.see-more,.pm-next{display:none;}
+@media (hover:none){.project-card:hover,.timeline-card:hover,.leadership-card:hover,.lv-card:hover,.impact-card:hover,.achievement-card:hover,.skill-category:hover,.role-card:hover,.sight-card:hover,.contact-item:hover{transform:none;}}
+@media (max-width:700px){
+  body{font-size:16px;}
+  section,.sight-section,.impact-section{padding:3.2rem 1.1rem;}
+  .section-header{margin-bottom:1.6rem;}
+  .section-title{font-size:1.65rem;line-height:1.25;}
+  .section-subtitle,.timeline-intro,.bdp-sub{font-size:1rem;line-height:1.6;}
+  /* small pale labels become readable */
+  .section-label,.hero-text .label,.bdp-eyebrow{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:600;letter-spacing:.3px;text-transform:none;color:#7e22ce;margin-bottom:.35rem;}
+  .role-org,.role-when,.timeline-date,.bdp-when,.pmodal-meta,.contact-label{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:600;letter-spacing:0;text-transform:none;}
+  .role-org,.timeline-date,.pmodal-meta{color:#7e22ce;}.bdp-when{color:#be185d;}.contact-label{color:var(--text-secondary);}
+  .timeline-badge,.lv-role-badge,.sight-badge,.sight-value-tag,.hero-tag,.tech-tag{font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:0;text-transform:none;}
+  .hero-tag,.tech-tag,.lv-role-badge{color:#7e22ce;}.sight-value-tag,.badge-participant{color:#1d4ed8;}.badge-organizer{color:#be123c;}
+  [data-theme="dark"] :is(.section-label,.label,.bdp-eyebrow,.role-org,.timeline-date,.pmodal-meta,.hero-tag,.tech-tag,.lv-role-badge){color:#d8b4fe;}
+  [data-theme="dark"] .bdp-when,[data-theme="dark"] .badge-organizer{color:#fda4af;}[data-theme="dark"] .sight-value-tag,[data-theme="dark"] .badge-participant{color:#bfdbfe;}
+  .role-when,.role-card.now .role-when{background:#7e22ce;color:#fff;padding:.25rem .8rem;}
+
+  /* top bar: day/night button moves up here, nothing floats over the text */
+  .nav-hamburger{padding:12px 8px;margin-right:-8px;min-height:44px;align-items:center;justify-content:center;}
+  nav{padding:.4rem 0;}
+  .theme-toggle,.theme-toggle:hover{top:9px;bottom:auto;right:64px;width:42px;height:42px;border-width:0;box-shadow:none;z-index:1101;transform:none;}
+  .theme-icon{font-size:1.15rem;}
+  body.nav-mobile-open .theme-toggle{display:none;}
+  #toTop{display:none;}
+  section[id],div[id]{scroll-margin-top:60px;}
+
+  /* opening */
+  .hero{padding:5.2rem 1.1rem 2rem;}
+  .hero-content{gap:1.6rem;}
+  .hero-image{width:200px;max-width:200px;aspect-ratio:1/1;animation:none;}
+  .hero-text h1{font-size:2.35rem;margin-bottom:.8rem;}
+  .hero-text .tagline{font-size:1.05rem;line-height:1.6;}
+  .hero-tag{padding:.35rem .85rem;}
+  .cta-buttons{flex-direction:row;flex-wrap:nowrap;gap:.6rem;}
+  .cta-button{flex:1 1 0;width:auto;padding:.8rem .7rem;font-size:1rem;letter-spacing:0;white-space:nowrap;}
+  .cta-button span+span{display:none;}
+  .nextverse-content{flex-direction:row;text-align:left;align-items:flex-start;}
+  .nextverse-text p,.nextverse-text .nextverse-role{font-size:.95rem;}
+  .impact-grid{grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:0;}
+  .impact-card{padding:.9rem .4rem;border-radius:16px;}.impact-icon{margin:0;}.impact-value{font-size:1.15rem;}.impact-label{font-size:.88rem;line-height:1.3;}
+
+  /* roles */
+  .role-card{padding:1.2rem 1.1rem;}.role-name{font-size:1.12rem;}.role-list li{font-size:1rem;line-height:1.5;}
+  .role-org,.role-when{margin-bottom:.6rem;}
+
+  /* projects: a list you can scan, tap to open */
+  .filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -1.1rem 1.2rem;padding:.2rem 1.1rem .5rem;scrollbar-width:none;}
+  .filter-btn{flex:none;font-family:'Outfit',sans-serif;font-size:.98rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text-secondary);}
+  .filter-btn.active{background:#7e22ce;}
+  .projects-grid{gap:.9rem;margin-top:0;}
+  .project-card{display:grid;grid-template-columns:112px minmax(0,1fr);border-radius:18px;align-items:start;}
+  .project-card.is-hidden{display:none;}
+  .project-card .project-gallery{aspect-ratio:1/1;margin:14px 0 14px 12px;border-radius:12px;background:var(--bg-secondary);}
+  .project-content{padding:.85rem .9rem .9rem;}
+  .project-title{font-family:'Outfit',sans-serif;font-size:1.12rem;line-height:1.3;}
+  .project-hook{font-size:.98rem;line-height:1.4;font-weight:500;color:var(--text-secondary);margin-bottom:0;}
+  .project-header{margin:0;}.project-card .project-role,.project-card .project-description,.project-card .project-tech{display:none;}
+  .project-content .win-ribbon,.project-content .stage-ribbon{font-size:.88rem;margin:0 .3rem .45rem 0;padding:.2rem .6rem;}
+  .project-actions{margin-top:.7rem;gap:.4rem;}
+  .project-open,.project-play{min-height:38px;padding:.35rem .8rem;font-size:.95rem;}
+  .project-play+.project-open .arw{display:none;}
+
+  /* events: one list by year, tap to open */
+  .timeline-intro{margin-bottom:1.2rem;}.ev-hint{display:inline;}
+  .timeline{padding-left:26px;}
+  .timeline::before{left:7px;top:14px;bottom:30px;transform:none;}
+  .timeline .timeline-item{display:block;margin:0 0 .7rem;opacity:1;transform:none;}
+  .timeline .timeline-item[data-year]::before{content:attr(data-year);display:block;font-family:'Orbitron',sans-serif;font-size:1.35rem;font-weight:700;line-height:1;color:#7e22ce;padding:1.1rem 0 .8rem;}
+  .timeline .timeline-item[data-year]:first-child::before{padding-top:0;}
+  [data-theme="dark"] .timeline .timeline-item[data-year]::before{color:#d8b4fe;}
+  .timeline .timeline-item .timeline-dot,.timeline .timeline-item:nth-child(even) .timeline-dot{left:-27px;top:15px;bottom:auto;margin:0;width:17px;height:17px;transform:none;position:absolute;}
+  .timeline .timeline-item:hover .timeline-dot{transform:none;}
+  .timeline .timeline-item[data-year] .timeline-dot{top:67px!important;}
+  .timeline .timeline-item[data-year]:first-child .timeline-dot{top:49px!important;}
+  .timeline .timeline-item .timeline-card{position:relative;width:100%;margin:0!important;display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .timeline .timeline-card .timeline-card-img{width:80px;aspect-ratio:1/1;margin:10px 0 10px 10px;border-radius:11px;}
+  .timeline .timeline-card .timeline-card-img img{height:100%;max-height:none;}
+  .timeline-card-body{padding:.7rem 2.6rem .7rem .9rem;}
+  .timeline-date{margin-bottom:.1rem;}.timeline-card-title{font-family:'Outfit',sans-serif;font-size:1.08rem;line-height:1.3;margin:0;}
+  .timeline-card-body p{display:none;font-size:1.02rem;line-height:1.6;}
+  .timeline-badge{margin-top:.4rem;padding:.16rem .6rem;font-size:.88rem;line-height:1.35;}
+  .ev-more{display:grid;place-items:center;position:absolute;right:4px;top:50%;margin-top:-22px;width:44px;height:44px;border:0;background:none;color:#7e22ce;cursor:pointer;}
+  .ev-more::before{content:'';width:10px;height:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .25s;}
+  [data-theme="dark"] .ev-more{color:#d8b4fe;}
+  .timeline .timeline-item.open .timeline-card{display:block;border-color:#a855f7;}
+  .timeline .timeline-item.open .timeline-card-img{width:auto;aspect-ratio:auto;margin:0;border-radius:0;}
+  .timeline .timeline-item.open .timeline-card-img img{height:auto;max-height:70vh;}
+  .timeline-item.open .timeline-card-body{padding:1rem 1.1rem 1.2rem;}
+  .timeline-item.open .timeline-card-title{font-size:1.2rem;padding-right:2.2rem;}
+  .timeline-item.open .timeline-card-body p{display:block;margin:.6rem 0 .2rem;}
+  .timeline-item.open .ev-more{top:auto;bottom:10px;margin:0;}
+  .timeline-item.open .ev-more::before{transform:translateY(3px) rotate(225deg);}
+
+  /* SIGHT, leadership */
+  .sight-hero{gap:1.3rem;margin-bottom:1.4rem;}.sight-hero-text p,.lv-card-body p,.lv-vision-banner p{font-size:1rem;line-height:1.6;}
+  .sight-grid{gap:.7rem;margin-top:0;}.sight-card{display:grid;grid-template-columns:auto 1fr;gap:0 .9rem;padding:1rem;}.sight-card-icon{grid-row:span 2;margin:0;}
+  .sight-card h4{font-size:1rem;margin-bottom:.2rem;}.sight-card p{font-size:1rem;line-height:1.5;}.sight-values{margin-top:1.4rem;}
+  .lv-card .lv-card-img{aspect-ratio:4/3;}.lv-grid{gap:1rem;margin-bottom:1rem;}.lv-card-body{padding:1.2rem;}
+
+  /* awards */
+  .bdp{margin-bottom:1rem;}.bdp-stats{grid-template-columns:repeat(3,1fr);gap:.5rem;max-width:none;}.bdp-stat{padding:.8rem .3rem;}.bdp-num{font-size:1.25rem;}
+  .bdp-lab{font-family:'Outfit',sans-serif;font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--text-secondary);}
+  .bdp-win{display:grid;grid-template-columns:auto 1fr;gap:0 .9rem;padding:1rem 1.1rem;}.bdp-medal{grid-row:span 3;margin:0;}.bdp-when{margin-bottom:.2rem;}.bdp-win p{font-size:1rem;line-height:1.5;}
+  #achievements .section-header[style]{margin-top:1.8rem!important;margin-bottom:1rem;}
+  .achievements-grid{grid-template-columns:1fr;gap:.6rem;}
+  .achievement-card{display:grid;grid-template-columns:auto 1fr;gap:0 .9rem;align-items:center;text-align:left;padding:.85rem 1rem;border-radius:16px;}
+  .achievement-card::before{width:4px;height:auto;right:auto;bottom:0;}
+  .achievement-card .icon-badge{grid-row:span 2;margin:0;}
+  .achievement-title{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;margin:0;align-self:end;}.achievement-desc{font-size:.98rem;line-height:1.4;align-self:start;}
+
+  /* certificates and skills */
+  #certifications{padding-top:1rem!important;}
+  .skills-grid{gap:.7rem;}.skill-category{padding:1rem 1.1rem;}
+  .skill-category-title{font-family:'Outfit',sans-serif;font-size:1.1rem;margin-bottom:.6rem;background:none;-webkit-text-fill-color:currentColor;color:var(--text-primary);}
+  .skill-list li{font-size:1rem;}
+  #certifications .skill-list li{border:0;padding:.1rem 0;}
+  #skills .skill-list{display:flex;flex-wrap:wrap;gap:.45rem;}
+  #skills .skill-list li{border:0;padding:.35rem .8rem;border-radius:20px;background:var(--bg-secondary);line-height:1.35;}
+
+  /* about, contact */
+  .about-content{gap:1.2rem;}.about-text p,.highlight-desc{font-size:1rem;}.about-highlights{padding:.4rem 1.1rem;}.highlight-item{padding:.9rem 0;}.highlight-title{font-size:1rem;}
+  .contact-content{gap:1.1rem;}.contact-info{gap:.6rem;}.contact-actions{gap:.7rem;}
+  .contact-item{flex-direction:row;text-align:left;gap:1rem;padding:.6rem 1rem;}.contact-value{font-size:1.05rem;overflow-wrap:anywhere;}
+  .contact-value a{display:flex;align-items:center;min-height:40px;}
+  .footer-links{flex-direction:row;gap:.4rem 1.4rem;}.footer-links a{color:var(--text-secondary);}
+
+  nav ul:not(.open){box-shadow:none;visibility:hidden;transition:transform .38s,visibility 0s .38s;}
+  nav ul li a.active,.contact-button:not(.primary),.about-text strong,.timeline-intro strong,.cta-button.secondary{color:#7e22ce!important;}
+  [data-theme="dark"] :is(nav ul li a.active,.contact-button:not(.primary),.about-text strong,.timeline-intro strong,.cta-button.secondary){color:#d8b4fe!important;}
+  .contact-button{font-size:1rem;}
+  .project-play+.project-open{display:none;}
+  /* everything is there as soon as you scroll to it */
+  .fade-in-up{opacity:1;transform:none;transition:none;}
+
+  /* menu within reach of the thumb */
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom));}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:1000;padding-bottom:env(safe-area-inset-bottom);background:var(--bg-card);border-top:1px solid var(--border-subtle);box-shadow:0 -8px 24px -14px rgba(88,28,135,.35);}
+  .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:61px;color:var(--text-secondary);text-decoration:none;font-size:.88rem;font-weight:600;line-height:1.1;-webkit-tap-highlight-color:transparent;}
+  .tabs .ico{width:23px;height:23px;}
+  .tabs a.on{color:#7e22ce;}[data-theme="dark"] .tabs a.on{color:#d8b4fe;}
+  body.nav-mobile-open .tabs{display:none;}
+
+  /* opening: the buttons are visible without scrolling */
+  .hero-text{display:flex;flex-direction:column;align-items:center;}
+  .hero-text .cta-buttons{order:1;width:100%;margin-bottom:1.3rem;}.hero-text .hero-tags{order:2;}.hero-text .nextverse-block{order:3;margin-top:0;}
+  .hero-image{width:168px;max-width:168px;}
+  .hero-text .label{max-width:17rem;}
+
+  /* press to open: roles, certificates, skills */
+  .roles-grid,.skills-grid{grid-template-columns:minmax(0,1fr);}
+  .fold{min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .fold>.ev-more{top:14px;margin:0;right:6px;}
+  .fold.open>.ev-more::before{transform:translateY(3px) rotate(225deg);}
+  .fold:not(.open) .role-list,.skills-grid .fold:not(.open) .skill-list,#skills .fold:not(.open) .skill-list{display:none;}
+  .roles-grid{gap:.7rem;}
+  .role-card.fold{padding:1rem 3.2rem 1rem 1rem;}
+  .role-card.fold .role-top{margin-bottom:0;}
+  .role-card.fold .role-org{margin:.1rem 0 0 calc(42px + .9rem);line-height:1.4;}
+  .role-card.fold .role-when,.role-card.fold.now .role-when{margin:.1rem 0 0 calc(42px + .9rem);padding:0;border:0;background:none;color:var(--text-secondary);}
+  .role-card.fold.open{padding-right:1rem;}.role-card.fold.open .role-top{padding-right:2.4rem;}.role-card.fold .role-list{margin-top:.9rem;}
+  .skill-category.fold{padding:.9rem 3.2rem .9rem 1rem;}
+  .skill-category.fold .skill-category-title{margin:0;}
+  .fold-prev{display:block;margin:.1rem 0 0 calc(42px + .7rem);font-size:.98rem;line-height:1.4;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .skill-category.fold.open{padding-right:1rem;}.skill-category.fold.open .fold-prev{display:none;}.skill-category.fold.open .skill-list{margin-top:.8rem;}
+
+  /* long texts: the important part first, the rest on request */
+  .see-more{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:1rem;border:1.5px solid #a855f7;border-radius:30px;background:var(--bg-card);color:#7e22ce;font:600 1.02rem 'Outfit',sans-serif;cursor:pointer;}
+  [data-theme="dark"] .see-more{color:#d8b4fe;}
+  .sight-inner:not(.all) .sight-hero-text p:not(:last-of-type),.sight-inner:not(.all) .sight-grid,.sight-inner:not(.all) .sight-values{display:none;}
+  .sight-inner:not(.all) .sight-hero{margin-bottom:0;}
+  .lv-card-body:not(.all) p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+  .lv-card-body .see-more{min-height:44px;margin:.3rem 0 .2rem;border:0;background:none;justify-content:flex-start;padding:0;text-decoration:underline;text-underline-offset:.2em;}
+  .lv-card-body .lv-role-badge{margin-top:.3rem;}
+  .achievements-grid:not(.all) .achievement-card:nth-child(n+7){display:none;}
+
+  /* contact: each link once */
+  .contact-actions .contact-button:not(.primary){display:none;}
+
+  /* go to the next project without closing the window */
+  .pm-next:not([hidden]){display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:1.6rem;padding:.6rem 1.2rem;border:0;border-radius:30px;background:#7e22ce;color:#fff;font:600 1.05rem/1.3 'Outfit',sans-serif;cursor:pointer;}
+
+  /* project window */
+  .pmodal-body h3{font-size:1.2rem;}.pmodal-body p,.pmodal-body li{font-size:1.02rem;line-height:1.6;}
+  .otk{border-radius:20px;}
+}
+
+/* ============================================================
+   OPENING — her LinkedIn banner, in the purple and pink of the site
+   (only this first part; everything below keeps the original design)
+   ============================================================ */
+.hero{background:linear-gradient(120deg,#24104a 0%,#3b1673 55%,#5b2182 100%);max-width:none;min-height:min(100vh,820px);padding:6.5rem 2rem 0;align-items:flex-end;}
+.hero::before,.hero::after{display:none;}
+.hero-content{max-width:1200px;grid-template-columns:1.2fr 1fr;gap:3.5rem;align-items:end;}
+.hero-image-container{order:2;animation:none;}
+.hero-text{animation:none;align-self:center;padding-bottom:3.5rem;}
+.hello{font-size:1.5rem;font-weight:500;color:#fff;margin-bottom:.1rem;}
+.hero-text h1{font-family:'Outfit',sans-serif;background:none;-webkit-text-fill-color:currentColor;color:#fff;animation:none;font-weight:700;letter-spacing:-.02em;font-size:clamp(3rem,6vw,5.4rem);line-height:1.02;margin-bottom:.7rem;}
+.motto{font-size:clamp(1.8rem,3.3vw,2.9rem);font-weight:700;line-height:1.15;color:#fff;margin-bottom:1.4rem;}
+.motto span{white-space:nowrap;background:linear-gradient(90deg,#d8a6ff,#ff8fa0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-text .tagline{color:#e4d8fb;font-size:1.12rem;max-width:560px;}
+.hero-text .cta-buttons{margin:0;}
+.hero .cta-button:not(.secondary){background:#fff;color:#5b21b6;}
+.hero .cta-button:not(.secondary):hover{background:#fbcfe8;}
+.hero .cta-button.secondary{background:transparent;color:#fff!important;border:2px solid rgba(255,255,255,.75);}
+.hero .cta-button.secondary:hover{background:rgba(255,255,255,.14);border-color:#fff;}
+.portrait{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:1/1;}
+.portrait img{position:relative;z-index:1;width:100%;height:100%;display:block;}
+.rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;}
+.rings .r2{stroke:rgba(255,255,255,.28);stroke-width:2.5;}
+.rings .r1{stroke:url(#ringG);stroke-width:7;stroke-dasharray:100;transform:rotate(-90deg);transform-origin:400px 400px;animation:drawRing 1.6s .25s cubic-bezier(.6,0,.2,1) backwards;}
+.rings .dot{fill:#ff8fa0;}
+.rings .orbit{transform-origin:400px 400px;animation:orbit 26s linear infinite;}
+@keyframes drawRing{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.hero-below{max-width:1200px;margin:0 auto;padding:2.6rem 2rem 3.4rem;display:grid;grid-template-columns:1fr 1.5fr;gap:2.6rem;align-items:center;}
+.tagline-m{display:none;}
+.hero-below .hero-tags{margin:0;justify-content:flex-start;}
+.hero-below .hero-tag{color:#7e22ce;font-size:.85rem;}[data-theme="dark"] .hero-below .hero-tag{color:#d8b4fe;}
+.hero-below .nextverse-block{margin:0;max-width:none;}
+.hero-below .nextverse-role{color:#be185d;font-size:.95rem;}[data-theme="dark"] .hero-below .nextverse-role{color:#fda4af;}
+@media (max-width:900px){
+  .hero{min-height:0;padding:5.6rem 1.4rem 0;}
+  .hero-content{grid-template-columns:1fr;gap:1.8rem;text-align:left;}
+  .hero-text{padding:0;}.hero-text .tagline{margin-left:0;margin-right:0;}
+  .portrait{max-width:420px;}
+  .hero-text .cta-buttons{justify-content:flex-start;}
+  .hero-below{grid-template-columns:1fr;gap:1.4rem;padding:1.8rem 1.4rem 2.4rem;}
+}
+@media (max-width:700px){
+  .hero{padding:5rem 1.1rem 0;}
+  .hero-content{gap:1.5rem;}
+  .hero-text{display:block;}.hero-text .tagline{display:none;}
+  .hello{font-size:1.2rem;}.hero-text h1{font-size:clamp(2.7rem,13.4vw,3.6rem);margin-bottom:.45rem;}
+  .motto{font-size:clamp(1.55rem,7.6vw,2.1rem);margin-bottom:1.3rem;}
+  .portrait{max-width:330px;width:86%;}
+  .hero-below{padding:1.6rem 1.1rem 2rem;}
+  .hero-below .hero-tag{font-size:.9rem;}
+  .tagline-m{display:block;font-size:1.05rem;line-height:1.6;color:var(--text-secondary);}
+}
+@media (prefers-reduced-motion:reduce){.rings .orbit{animation:none;}}
+
+/* a logo sits on plain white */
+.project-card .project-gallery.logo,.pmodal-hero.logo:not(.has-video){background:#fff;border-bottom:1px solid var(--border-subtle);}.logo.whole::before{display:none;}
+@media (max-width:700px){.project-card .project-gallery.logo{border:1px solid var(--border-subtle);}}
+
+/* a project without a picture: words only, across the whole row */
+.project-card.no-pic{grid-column:1/-1;}
+.pmodal.no-hero .pmodal-body h3{padding-right:3.4rem;}
+@media (max-width:700px){.project-card.no-pic{display:block;}.project-card.no-pic.is-hidden{display:none;}.no-pic .project-content{padding:1rem 1.1rem 1.1rem;}}
 </style>
 </head>
 <body>
@@ -1378,6 +1729,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 <symbol id="i-git" viewBox="0 0 24 24"><path d="M9 21v-3.2c0-1 .3-1.7.8-2.1-2.9-.3-5.8-1.4-5.8-6.2 0-1.4.5-2.5 1.3-3.4-.2-.3-.6-1.6.1-3.3 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.2 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.7.3 3 .1 3.3.8.9 1.3 2 1.3 3.4 0 4.8-2.9 5.9-5.8 6.2.5.4.9 1.2.9 2.4V21"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V4M5 4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
 </defs></svg>
 
 <div id="scrollProgress"></div>
@@ -1392,6 +1744,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 </button>
 <ul id="navMenu">
 <li><a href="#home">Home</a></li>
+<li><a href="#internship">Internship</a></li>
 <li><a href="#now">Now</a></li>
 <li><a href="#projects">Projects</a></li>
 <li><a href="#hackathons">Hackathons</a></li>
@@ -1399,7 +1752,6 @@ section[id],div[id]{scroll-margin-top:84px;}
 <li><a href="#leadership">Leadership</a></li>
 <li><a href="#achievements">Awards</a></li>
 <li><a href="#skills">Skills</a></li>
-<li><a href="#about">About</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 </div>
@@ -1417,22 +1769,16 @@ section[id],div[id]{scroll-margin-top:84px;}
 <section id="home" class="hero">
 <div class="hero-content">
 <div class="hero-image-container">
-<div class="hero-image">
-<img src="hero-photo.jpg" alt="Hanin Bchir" id="heroPhoto">
+<div class="portrait">
+<svg class="rings" viewBox="0 0 800 800" aria-hidden="true"><defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs><circle class="r2" cx="400" cy="400" r="398"/><circle class="r1" cx="400" cy="400" r="345" pathLength="100"/><g class="orbit"><circle class="dot" cx="400" cy="2" r="11"/></g></svg>
+<img src="hero-cut.webp" alt="Hanin Bchir" id="heroPhoto" width="800" height="800">
 </div>
 </div>
 <div class="hero-text">
-<div class="label">Engineering Student · AI Builder · Creative Technologist</div>
+<p class="hello">Hi, welcome! I'm</p>
 <h1>Hanin Bchir</h1>
+<p class="motto">Tech that <span>serves people.</span></p>
 <p class="tagline">Computer Engineering student passionate about building intelligent systems, designing immersive digital experiences, and turning ideas into technology that works. From AI-powered platforms and smart systems to award-winning game development and hackathon innovations — I create solutions that combine engineering, creativity, and real-world impact.</p>
-<div class="hero-tags">
-<span class="hero-tag">Artificial Intelligence</span>
-<span class="hero-tag">Game Development</span>
-<span class="hero-tag">Innovation &amp; Hackathons</span>
-<span class="hero-tag">Responsible AI</span>
-<span class="hero-tag">Digital Strategy</span>
-<span class="hero-tag">Entrepreneurship</span>
-</div>
 <div class="cta-buttons">
 <a href="https://www.linkedin.com/in/haninbchir-engineer" target="_blank" class="cta-button">
 <span>Connect on LinkedIn</span><span>→</span>
@@ -1441,10 +1787,23 @@ section[id],div[id]{scroll-margin-top:84px;}
 <span>View Projects</span>
 </a>
 </div>
+</div>
+</div>
+</section>
+<div class="hero-below">
+<p class="tagline-m">Computer Engineering student passionate about building intelligent systems, designing immersive digital experiences, and turning ideas into technology that works. From AI-powered platforms and smart systems to award-winning game development and hackathon innovations — I create solutions that combine engineering, creativity, and real-world impact.</p>
+<div class="hero-tags">
+<span class="hero-tag">Artificial Intelligence</span>
+<span class="hero-tag">Game Development</span>
+<span class="hero-tag">Innovation &amp; Hackathons</span>
+<span class="hero-tag">Responsible AI</span>
+<span class="hero-tag">Digital Strategy</span>
+<span class="hero-tag">Entrepreneurship</span>
+</div>
 <div class="nextverse-block">
 <div class="nextverse-content">
 <div class="nextverse-logo">
-<img src="nextverse-logo.png" alt="NextVerse Logo" id="nextverseLogo">
+<img src="nextverse-logo.png" alt="NextVerse Logo" id="nextverseLogo" width="500" height="500" loading="lazy" decoding="async">
 </div>
 <div class="nextverse-text">
 <h3>NextVerse</h3>
@@ -1454,9 +1813,6 @@ section[id],div[id]{scroll-margin-top:84px;}
 </div>
 </div>
 </div>
-</div>
-</section>
-
 <!-- ===================== IMPACT METRICS ===================== -->
 <div class="impact-section">
 <div class="section-inner">
@@ -1467,7 +1823,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 <div class="impact-grid">
 <div class="impact-card fade-in-up stagger-1">
 <div class="impact-icon"><svg class="ico" style="width:34px;height:34px;color:var(--accent-primary)"><use href="#i-trophy"/></svg></div>
-<div class="impact-value">7</div>
+<div class="impact-value">8</div>
 <div class="impact-label">Awards Won</div>
 </div>
 <div class="impact-card fade-in-up stagger-2">
@@ -1487,7 +1843,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 </div>
 <div class="impact-card fade-in-up stagger-5">
 <div class="impact-icon"><svg class="ico" style="width:34px;height:34px;color:var(--accent-primary)"><use href="#i-mic"/></svg></div>
-<div class="impact-value">2</div>
+<div class="impact-value">3</div>
 <div class="impact-label">Events Organized</div>
 </div>
 <div class="impact-card fade-in-up stagger-6">
@@ -1498,6 +1854,30 @@ section[id],div[id]{scroll-margin-top:84px;}
 </div>
 </div>
 </div>
+
+<!-- ===================== INTERNATIONAL INTERNSHIP ===================== -->
+<section id="internship">
+<div class="section-header fade-in-up">
+<div class="section-label">International Internship</div>
+<h2 class="section-title">AI Governance at Otaksa</h2>
+<p class="section-subtitle">AI Governance Intern, August – September 2026</p>
+</div>
+
+<div class="otk-card fade-in-up" id="otkCard">
+<div class="otk-main">
+<p class="otk-where">Otaksa, French startup in Paris</p>
+<h3>What was this AI trained on? Most models can't say.</h3>
+<p>I built the toolkit that finds out, and checks the answer against the EU AI Act, article by article.</p>
+<button type="button" class="otk-btn" id="otkOpen" aria-haspopup="dialog">See the full project <span aria-hidden="true">→</span></button>
+<p class="otk-by">Recommended by Nadia Znassi, PhD, Founder &amp; CEO</p>
+</div>
+<div class="otk-result">
+<p>Training data that can be traced</p>
+<div class="otk-jump"><b>0%</b><span aria-hidden="true">→</span><b class="up">100%</b></div>
+<p>0% on every public model I tested. 100% when it is recorded during training.</p>
+</div>
+</div>
+</section>
 
 <!-- ===================== CURRENT ROLES ===================== -->
 <section id="now">
@@ -1517,38 +1897,12 @@ section[id],div[id]{scroll-margin-top:84px;}
 <span class="role-when">Feb 2026 — Present</span>
 <ul class="role-list">
 <li>Founded and led the AI for Humanity ideathon, built from zero</li>
-<li>Organized the INSIGHT Hackathon, workshops and bootcamps</li>
-<li>Represented the branch at the SIGHT Day Congress</li>
+<li>Led INSIGHT 2.0, the second edition of our hackathon (Dec 2026)</li>
+<li>Organized the first INSIGHT Hackathon, workshops and bootcamps</li>
+<li>Represented the branch at the SIGHT Day Congress, CSTAM and TSYP 14</li>
+<li>2nd place with our branch in the TSYP 14 ideathon</li>
+<li>Part of the IEEE Computer Society Chapter at ESPRIM</li>
 <li>Community initiatives beyond tech, including the pre-Ramadan Koffet drive</li>
-</ul>
-</div>
-
-<div class="role-card now fade-in-up stagger-2">
-<div class="role-top">
-<span class="icon-badge alt"><svg class="ico" style="width:22px;height:22px"><use href="#i-bolt"/></svg></span>
-<div><div class="role-name">Student Ambassador — IEEEXtreme 20.0</div></div>
-</div>
-<div class="role-org">IEEE · representing SB ESPRIM</div>
-<span class="role-when">Aug 2026 — Present</span>
-<ul class="role-list">
-<li>Representing the branch at the 20th anniversary edition</li>
-<li>Driving team registration and participation across ESPRIM</li>
-<li>Working alongside a global network of Ambassadors</li>
-<li>Promoting competitive programming through campaigns and sessions</li>
-</ul>
-</div>
-
-<div class="role-card now fade-in-up stagger-3">
-<div class="role-top">
-<span class="icon-badge cool"><svg class="ico" style="width:22px;height:22px"><use href="#i-hands"/></svg></span>
-<div><div class="role-name">SIGHT Ambassador</div></div>
-</div>
-<div class="role-org">IEEE SIGHT · in collaboration with UNESCO</div>
-<span class="role-when">Mar 2026 — Present</span>
-<ul class="role-list">
-<li>Technology for education, healthcare, sustainability and accessibility</li>
-<li>Completed SIGHT Ambassador Mission 0 awareness campaign</li>
-<li>Attended the SIGHT Day Congress with the IEEE Tunisia Section</li>
 </ul>
 </div>
 
@@ -1577,20 +1931,41 @@ section[id],div[id]{scroll-margin-top:84px;}
 <li>74K+ Instagram views · 3.3K+ followers grown</li>
 </ul>
 </div>
+</div>
+<div class="section-header fade-in-up roles-done-head">
+<h2 class="section-title" style="font-size:1.4rem">Completed Roles</h2>
+</div>
+<div class="roles-grid roles-done">
+<div class="role-card fade-in-up stagger-1">
+<div class="role-top">
+<span class="icon-badge cool"><svg class="ico" style="width:22px;height:22px"><use href="#i-hands"/></svg></span>
+<div><div class="role-name">SIGHT Ambassador</div></div>
+</div>
+<div class="role-org">IEEE SIGHT · in collaboration with UNESCO</div>
+<span class="role-when">Mar 2026 — Dec 2026</span>
+<ul class="role-list">
+<li>Technology for education, healthcare, sustainability and accessibility</li>
+<li>Completed SIGHT Ambassador Mission 0 awareness campaign</li>
+<li>Attended the SIGHT Day Congress with the IEEE Tunisia Section</li>
+<li>Selected among the top 13 ambassadors of the program</li>
+<li>Fully funded to attend the International Congress on Sustainable &amp; Resilient Cities in Tunis</li>
+<li>Received my ambassador certificate on stage at TSYP 14</li>
+</ul>
+</div>
 
-<div class="role-card now fade-in-up stagger-6">
+<div class="role-card fade-in-up stagger-2">
 <div class="role-top">
 <span class="icon-badge alt"><svg class="ico" style="width:22px;height:22px"><use href="#i-scale"/></svg></span>
 <div><div class="role-name">AI Governance Intern</div></div>
 </div>
-<div class="role-org">Otaksa · Tunisia</div>
-<span class="role-when">Aug 2026 — Present</span>
+<div class="role-org">Otaksa · French startup, Paris</div>
+<span class="role-when">Aug 2026 — Sep 2026</span>
 <ul class="role-list">
-<li>Documenting an AI model: architecture, data provenance, limitations, permitted use</li>
-<li>ML-BOM inventory and EU AI Act obligation mapping</li>
+<li>International internship: built an AI governance toolkit from documentation to compliance scoring</li>
+<li>Coverage evaluated against the EU AI Act, article by article</li>
+<li>Recommended by the founder and CEO, Nadia Znassi</li>
 </ul>
 </div>
-
 </div>
 </section>
 
@@ -1609,6 +1984,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 <button class="filter-btn" data-f="web">Full-Stack</button>
 <button class="filter-btn" data-f="game">Games</button>
 <button class="filter-btn" data-f="impact">Social Impact</button>
+<button class="filter-btn" data-f="creative">Creative</button>
 </div>
 
 <div class="projects-grid" id="projectsGrid"></div>
@@ -1620,12 +1996,12 @@ section[id],div[id]{scroll-margin-top:84px;}
 <div class="section-label">Innovation Journey</div>
 <h2 class="section-title">Hackathons, Competitions &amp; Events</h2>
 </div>
-<p class="timeline-intro fade-in-up">Hackathons play a major role in developing innovation skills, teamwork, and rapid prototyping. Most participations were with the <strong style="color:var(--accent-primary)">NextVerse team</strong> — building, learning, and competing together.</p>
-<div class="timeline">
+<p class="timeline-intro fade-in-up">Hackathons play a major role in developing innovation skills, teamwork, and rapid prototyping. Most participations were with the <strong style="color:var(--accent-primary)">NextVerse team</strong> — building, learning, and competing together. <span class="ev-hint">Tap an event to see its photo and story.</span></p>
+<div class="timeline" id="timeline">
 
 <div class="timeline-item fade-in-up">
 <div class="timeline-card">
-<div class="timeline-card-img"><img src="hackathon-novagreen.jpg" alt="NovaGreen Hackathon"></div>
+<div class="timeline-card-img"><img src="hackathon-novagreen.jpg" alt="NovaGreen Hackathon" width="732" height="372" loading="lazy" decoding="async"></div>
 <div class="timeline-card-body">
 <div class="timeline-date">29 NOV 2024</div>
 <h4 class="timeline-card-title">NovaGreen Hackathon</h4>
@@ -1638,7 +2014,20 @@ section[id],div[id]{scroll-margin-top:84px;}
 
 <div class="timeline-item fade-in-up">
 <div class="timeline-card">
-<div class="timeline-card-img"><img src="hackathon-ieeextreme.jpg" alt="IEEEXtreme"></div>
+<div class="timeline-card-img"><img src="event-bal-12.jpg" alt="Bal de Projet — 12th Edition" width="1148" height="1280" loading="lazy" decoding="async"></div>
+<div class="timeline-card-body">
+<div class="timeline-date">JUN 2025</div>
+<h4 class="timeline-card-title">Bal de Projet — 12th Edition</h4>
+<p>Our first Bal de Projet with NextVerse, and our first win: NEURO, a 2D game written from scratch in C with SDL 1.2, took 1st place.</p>
+<span class="timeline-badge badge-winner">Winner · 1st Place</span>
+</div>
+</div>
+<div class="timeline-dot"></div>
+</div>
+
+<div class="timeline-item fade-in-up">
+<div class="timeline-card">
+<div class="timeline-card-img"><img src="hackathon-ieeextreme.jpg" alt="IEEEXtreme" width="960" height="1280" loading="lazy" decoding="async"></div>
 <div class="timeline-card-body">
 <div class="timeline-date">24 OCT 2025</div>
 <h4 class="timeline-card-title">IEEEXtreme</h4>
@@ -1651,7 +2040,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 
 <div class="timeline-item fade-in-up">
 <div class="timeline-card">
-<div class="timeline-card-img"><img src="hackathon-insight.jpg" alt="INSIGHT Hackathon"></div>
+<div class="timeline-card-img"><img src="hackathon-insight.jpg" alt="INSIGHT Hackathon" width="1280" height="960" loading="lazy" decoding="async"></div>
 <div class="timeline-card-body">
 <div class="timeline-date">29 NOV 2025</div>
 <h4 class="timeline-card-title">INSIGHT Hackathon (IEEE)</h4>
@@ -1664,7 +2053,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 
 <div class="timeline-item fade-in-up">
 <div class="timeline-card">
-<div class="timeline-card-img"><img src="hackathon-hydro.jpg" alt="HydroHackathon"></div>
+<div class="timeline-card-img"><img src="hackathon-hydro.jpg" alt="HydroHackathon" width="1080" height="1080" loading="lazy" decoding="async"></div>
 <div class="timeline-card-body">
 <div class="timeline-date">13 DEC 2025</div>
 <h4 class="timeline-card-title">HydroHackathon</h4>
@@ -1677,7 +2066,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 
 <div class="timeline-item fade-in-up">
 <div class="timeline-card">
-<div class="timeline-card-img"><img src="hackathon-maratech.jpg" alt="MaraTech Hackathon"></div>
+<div class="timeline-card-img"><img src="hackathon-maratech.jpg" alt="MaraTech Hackathon" width="960" height="1280" loading="lazy" decoding="async"></div>
 <div class="timeline-card-body">
 <div class="timeline-date">06 FEB 2026</div>
 <h4 class="timeline-card-title">MaraTech — National Hackathon</h4>
@@ -1690,7 +2079,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 
 <div class="timeline-item fade-in-up">
 <div class="timeline-card">
-<div class="timeline-card-img"><img src="hackathon-wehack.jpg" alt="WeHack Hackathon"></div>
+<div class="timeline-card-img"><img src="hackathon-wehack.jpg" alt="WeHack Hackathon" width="960" height="1280" loading="lazy" decoding="async"></div>
 <div class="timeline-card-body">
 <div class="timeline-date">11 FEB 2026</div>
 <h4 class="timeline-card-title">WeHack Hackathon</h4>
@@ -1703,9 +2092,9 @@ section[id],div[id]{scroll-margin-top:84px;}
 
 <div class="timeline-item fade-in-up">
 <div class="timeline-card">
-<div class="timeline-card-img"><img src="event-sdc-congress.jpg" alt="SIGHT Day Congress"></div>
+<div class="timeline-card-img"><img src="event-sdc-congress.jpg" alt="SIGHT Day Congress" width="1280" height="839" loading="lazy" decoding="async"></div>
 <div class="timeline-card-body">
-<div class="timeline-date">MAY 2026</div>
+<div class="timeline-date">18 — 19 APR 2026</div>
 <h4 class="timeline-card-title">SDC — SIGHT Day Congress</h4>
 <p>Represented IEEE SB ESPRIM at the SIGHT Day Congress with the IEEE Tunisia Section. Followed the opening ceremony, panel discussions and round tables, met practitioners working in humanitarian technology, and voted for the winning team — a full day of learning about the SIGHT community and what it stands for.</p>
 <span class="timeline-badge badge-organizer">Delegate · IEEE SB ESPRIM</span>
@@ -1716,12 +2105,77 @@ section[id],div[id]{scroll-margin-top:84px;}
 
 <div class="timeline-item fade-in-up">
 <div class="timeline-card">
-<div class="timeline-card-img"><img src="hackathon-ai-for-humanity.jpg" alt="AI for Humanity Ideathon"></div>
+<div class="timeline-card-img"><img src="hackathon-ai-for-humanity.jpg" alt="AI for Humanity Ideathon" width="1280" height="854" loading="lazy" decoding="async"></div>
 <div class="timeline-card-body">
 <div class="timeline-date">25 APR 2026</div>
 <h4 class="timeline-card-title">AI for Humanity — Ideathon</h4>
 <p>Built this ideathon from zero with my organizing committee: sponsor negotiation, professional outreach, jury and guest coordination, and full event execution. Focused on AI solutions for everyday health.</p>
 <span class="timeline-badge badge-organizer">Founder &amp; Organizer</span>
+</div>
+</div>
+<div class="timeline-dot"></div>
+</div>
+
+<div class="timeline-item fade-in-up">
+<div class="timeline-card">
+<div class="timeline-card-img"><img src="event-bal-13.jpg" alt="Bal de Projet — 13th Edition" width="1280" height="853" loading="lazy" decoding="async"></div>
+<div class="timeline-card-body">
+<div class="timeline-date">JUN 2026</div>
+<h4 class="timeline-card-title">Bal de Projet — 13th Edition</h4>
+<p>NextVerse won for the second year in a row, this time with two projects: WINO, our AI-powered driving school platform, and YallaBuy, our marketplace for Tunisian businesses.</p>
+<span class="timeline-badge badge-winner">Double Winner · 1st Place</span>
+</div>
+</div>
+<div class="timeline-dot"></div>
+</div>
+
+<div class="timeline-item fade-in-up">
+<div class="timeline-card">
+<div class="timeline-card-img"><img src="event-cstam.jpg" alt="CSTAM 3.0" width="1280" height="854" loading="lazy" decoding="async"></div>
+<div class="timeline-card-body">
+<div class="timeline-date">14 — 15 NOV 2026</div>
+<h4 class="timeline-card-title">CSTAM 3.0 — IEEE Computer Society</h4>
+<p>My second IEEE congress of the year, attended as part of the IEEE Computer Society Chapter at ESPRIM. A roundtable on AI and its opportunities, a cybersecurity session, and a clear goal for next year: come back to compete.</p>
+<span class="timeline-badge badge-organizer">Attendee · IEEE CS ESPRIM</span>
+</div>
+</div>
+<div class="timeline-dot"></div>
+</div>
+
+<div class="timeline-item fade-in-up">
+<div class="timeline-card">
+<div class="timeline-card-img"><img src="event-icsrc.jpg" alt="International Congress on Sustainable and Resilient Cities" width="1280" height="960" loading="lazy" decoding="async"></div>
+<div class="timeline-card-body">
+<div class="timeline-date">27 — 29 NOV 2026</div>
+<h4 class="timeline-card-title">International Congress on Sustainable &amp; Resilient Cities</h4>
+<p>Selected among the <strong>top 13 ambassadors</strong> of the IEEE SIGHT program with UNESCO, I attended this international congress <strong>fully funded</strong>: three days in Tunis representing IEEE SB ESPRIM. The sessions on the Water–Waste–Energy Nexus left me with a real wish to start projects that care for our planet.</p>
+<span class="timeline-badge badge-winner">Top 13 Ambassador · Fully Funded</span>
+</div>
+</div>
+<div class="timeline-dot"></div>
+</div>
+
+<div class="timeline-item fade-in-up">
+<div class="timeline-card">
+<div class="timeline-card-img"><img src="event-insight2.jpg" alt="INSIGHT 2.0 Hackathon" width="1222" height="716" loading="lazy" decoding="async"></div>
+<div class="timeline-card-body">
+<div class="timeline-date">05 — 06 DEC 2026</div>
+<h4 class="timeline-card-title">INSIGHT 2.0 — AI &amp; Accounting Hackathon</h4>
+<p>Led the second edition of our hackathon at ESPRIM Monastir as Chairwoman, with the organizing committee and executive board: sponsors, jury, an expert panel and two days of building. Better organized, and a team that trusted each other.</p>
+<span class="timeline-badge badge-organizer">Chairwoman &amp; Organizer</span>
+</div>
+</div>
+<div class="timeline-dot"></div>
+</div>
+
+<div class="timeline-item fade-in-up">
+<div class="timeline-card">
+<div class="timeline-card-img"><img src="event-tsyp14.jpg" alt="TSYP 14 Congress" width="942" height="530" loading="lazy" decoding="async"></div>
+<div class="timeline-card-body">
+<div class="timeline-date">14 — 16 DEC 2026</div>
+<h4 class="timeline-card-title">TSYP 14 — IEEE Tunisian Congress</h4>
+<p>TSYP is the annual gathering of IEEE student branches in Tunisia, and this was our first one as a young branch preparing its official launch. I went on stage three times: for our <strong>2nd place in the ideathon</strong>, to receive my SIGHT Ambassador certificate, and for the photo of all the student branch chairs after the vote. We learned a lot together, and next year we want to come back with more members.</p>
+<span class="timeline-badge badge-winner">2nd Place · Ideathon</span>
 </div>
 </div>
 <div class="timeline-dot"></div>
@@ -1740,14 +2194,16 @@ section[id],div[id]{scroll-margin-top:84px;}
 </div>
 <div class="sight-hero fade-in-up">
 <div class="sight-hero-img">
-<img src="sight-ambassador-hero.jpg" alt="IEEE SIGHT Ambassador">
+<img src="sight-ambassador-hero.jpg" alt="IEEE SIGHT Ambassador" width="1280" height="1280" loading="lazy" decoding="async">
 </div>
 <div class="sight-hero-text">
-<span class="sight-badge">IEEE SIGHT Ambassador</span>
+<span class="sight-badge">Top 13 Selected Ambassador</span>
 <h3>Technology That Serves People</h3>
-<p>Being selected as an IEEE SIGHT (Special Interest Group on Humanitarian Technology) Ambassador in collaboration with UNESCO represents a commitment to using technology as a tool for positive societal impact. Through this role, I engage in initiatives that aim to address real-world challenges by combining engineering, innovation, and community-driven solutions.</p>
+<p>Being selected as an IEEE SIGHT (Special Interest Group on Humanitarian Technology) Ambassador in collaboration with UNESCO represents a commitment to using technology as a tool for positive societal impact. Through this role, I took part in initiatives that aim to address real-world challenges by combining engineering, innovation, and community-driven solutions.</p>
 <p>IEEE SIGHT is a global initiative that focuses on applying technology to solve humanitarian challenges, particularly in underserved communities. It encourages engineers and students to design solutions that improve quality of life and promote sustainable development.</p>
-<p>I completed SIGHT Ambassador Mission 0 — a multi-platform awareness campaign — and represented the branch at the SIGHT Day Congress with the IEEE Tunisia Section.</p>
+<p>I completed SIGHT Ambassador Mission 0 — a multi-platform awareness campaign — and represented the branch at the SIGHT Day Congress with the IEEE Tunisia Section. I received my ambassador certificate on stage at TSYP 14.</p>
+<p><strong>I was selected among the top 13 ambassadors of the program, and fully funded to attend the International Congress on Sustainable &amp; Resilient Cities in Tunis (27–29 November 2026)</strong>, focused on the Water–Waste–Energy Nexus.</p>
+<a class="sight-link" href="https://sight.ieee.tn/unesco-programs" target="_blank" rel="noopener">Discover the UNESCO program <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 <div class="sight-grid">
@@ -1792,32 +2248,22 @@ section[id],div[id]{scroll-margin-top:84px;}
 <div class="lv-grid">
 <div class="lv-card fade-in-up stagger-1">
 <div class="lv-card-img">
-<img src="leadership-ieee-chairwoman.jpg" alt="IEEE Student Branch Chairwoman">
+<img src="leadership-ieee-chairwoman.jpg" alt="IEEE Student Branch Chairwoman" width="960" height="1280" loading="lazy" decoding="async">
 </div>
 <div class="lv-card-body">
 <h3>IEEE Student Branch — Chairwoman</h3>
-<p>As Chairwoman of the IEEE Student Branch, I lead initiatives that empower students in engineering and technology through workshops, hackathons, and collaborative projects. I founded and led AI for Humanity, an ideathon built from nothing — negotiating with sponsors, reaching out to professionals, coordinating a jury, and carrying every decision. My role involves organizing events, guiding teams, and creating opportunities for students to develop both technical and leadership skills.</p>
+<p>As Chairwoman of the IEEE Student Branch, I lead initiatives that empower students in engineering and technology through workshops, hackathons, and collaborative projects. I founded and led AI for Humanity, an ideathon built from nothing — negotiating with sponsors, reaching out to professionals, coordinating a jury, and carrying every decision. In December 2026, our team brought INSIGHT 2.0 to life, the second edition of our AI and accounting hackathon. My role involves organizing events, guiding teams, and creating opportunities for students to develop both technical and leadership skills.</p>
 <span class="lv-role-badge">Chairwoman — IEEE SB ESPRIM</span>
 </div>
 </div>
 <div class="lv-card fade-in-up stagger-2">
 <div class="lv-card-img">
-<img src="leadership-sight-role.jpg" alt="IEEE SIGHT Ambassador">
+<img src="leadership-sight-role.jpg" alt="IEEE SIGHT Ambassador" width="1280" height="1058" loading="lazy" decoding="async">
 </div>
 <div class="lv-card-body">
 <h3>IEEE SIGHT Ambassador</h3>
-<p>As an IEEE SIGHT Ambassador in collaboration with UNESCO, I contribute to promoting technology for humanitarian impact. This role focuses on encouraging solutions that address real-world challenges and support communities through innovation, sustainability, and responsible engineering.</p>
-<span class="lv-role-badge">Ambassador — IEEE SIGHT Tunisia</span>
-</div>
-</div>
-<div class="lv-card fade-in-up stagger-3">
-<div class="lv-card-img">
-<img src="leadership-ieeextreme-ambassador.jpg" alt="IEEEXtreme 20.0 Student Ambassador">
-</div>
-<div class="lv-card-body">
-<h3>IEEEXtreme 20.0 — Student Ambassador</h3>
-<p>Selected as Student Ambassador for IEEEXtreme 20.0, the world's largest 24-hour programming competition, representing IEEE SB ESPRIM at the 20th anniversary edition. The role is about bringing competitive programming closer to students: driving registration across the school, preparing teams, and working alongside a global network of ambassadors to grow the community.</p>
-<span class="lv-role-badge">Ambassador — IEEEXtreme 20.0</span>
+<p>As an IEEE SIGHT Ambassador in collaboration with UNESCO (March – December 2026), I contributed to promoting technology for humanitarian impact. I was selected among the top 13 ambassadors and fully funded to attend the International Congress on Sustainable &amp; Resilient Cities. This role focused on encouraging solutions that address real-world challenges and support communities through innovation, sustainability, and responsible engineering.</p>
+<span class="lv-role-badge">Top 13 Ambassador — IEEE SIGHT Tunisia</span>
 </div>
 </div>
 </div>
@@ -1850,7 +2296,7 @@ section[id],div[id]{scroll-margin-top:84px;}
 <div class="bdp-win">
 <div class="bdp-medal"><svg class="ico" style="width:22px;height:22px"><use href="#i-medal"/></svg></div>
 <h4>NEURO</h4>
-<div class="bdp-when">1st Place · First edition</div>
+<div class="bdp-when">1st Place · 12th edition</div>
 <p>A 2D game written from scratch in C with SDL 1.2 — no engine. Our first Bal de Projet, and our first win.</p>
 </div>
 <div class="bdp-win">
@@ -1873,9 +2319,19 @@ section[id],div[id]{scroll-margin-top:84px;}
 </div>
 <div class="achievements-grid">
 <div class="achievement-card fade-in-up stagger-1">
+<span class="icon-badge warm"><svg class="ico" style="width:22px;height:22px"><use href="#i-book"/></svg></span>
+<h3 class="achievement-title">Ranked 1st in My Promotion</h3>
+<p class="achievement-desc">Average of 16.47/20 at ESPRIM</p>
+</div>
+<div class="achievement-card fade-in-up stagger-2">
+<span class="icon-badge"><svg class="ico" style="width:22px;height:22px"><use href="#i-medal"/></svg></span>
+<h3 class="achievement-title">Top 13 UNESCO–SIGHT Ambassador</h3>
+<p class="achievement-desc">Fully funded to an international congress in Tunis, November 2026</p>
+</div>
+<div class="achievement-card fade-in-up stagger-1">
 <span class="icon-badge"><svg class="ico" style="width:22px;height:22px"><use href="#i-game"/></svg></span>
 <h3 class="achievement-title">Best Video Game — NEURO</h3>
-<p class="achievement-desc">GD3 Monastir · Design &amp; Development competition</p>
+<p class="achievement-desc">GD3 Monastir, Jan 2025 · Design &amp; Development competition</p>
 </div>
 <div class="achievement-card fade-in-up stagger-2">
 <span class="icon-badge alt"><svg class="ico" style="width:22px;height:22px"><use href="#i-spark"/></svg></span>
@@ -1885,7 +2341,12 @@ section[id],div[id]{scroll-margin-top:84px;}
 <div class="achievement-card fade-in-up stagger-3">
 <span class="icon-badge warm"><svg class="ico" style="width:22px;height:22px"><use href="#i-trophy"/></svg></span>
 <h3 class="achievement-title">1st Place — National Challenge</h3>
-<p class="achievement-desc">National Game Development Competition</p>
+<p class="achievement-desc">Best Video Game at the BAL (Be a Leader) finals, Tunis, May 2025</p>
+</div>
+<div class="achievement-card fade-in-up stagger-4">
+<span class="icon-badge warm"><svg class="ico" style="width:22px;height:22px"><use href="#i-bulb"/></svg></span>
+<h3 class="achievement-title">2nd Place — TSYP 14 Ideathon</h3>
+<p class="achievement-desc">With IEEE SB ESPRIM, December 2026</p>
 </div>
 <div class="achievement-card fade-in-up stagger-4">
 <span class="icon-badge cool"><svg class="ico" style="width:22px;height:22px"><use href="#i-flag"/></svg></span>
@@ -1904,13 +2365,13 @@ section[id],div[id]{scroll-margin-top:84px;}
 </div>
 <div class="achievement-card fade-in-up stagger-1">
 <span class="icon-badge cool"><svg class="ico" style="width:22px;height:22px"><use href="#i-bulb"/></svg></span>
-<h3 class="achievement-title">Organized INSIGHT Hackathon</h3>
-<p class="achievement-desc">Coordination, logistics and mentoring with IEEE</p>
+<h3 class="achievement-title">INSIGHT Hackathon, Two Editions</h3>
+<p class="achievement-desc">Organized the first in Nov 2025, led INSIGHT 2.0 in Dec 2026</p>
 </div>
-<div class="achievement-card fade-in-up stagger-2">
-<span class="icon-badge warm"><svg class="ico" style="width:22px;height:22px"><use href="#i-globe"/></svg></span>
-<h3 class="achievement-title">Selected: SIGHT &amp; IEEEXtreme</h3>
-<p class="achievement-desc">UNESCO–SIGHT Ambassador · IEEEXtreme 20.0 Student Ambassador</p>
+<div class="achievement-card fade-in-up stagger-3">
+<span class="icon-badge cool"><svg class="ico" style="width:22px;height:22px"><use href="#i-users"/></svg></span>
+<h3 class="achievement-title">4 Congresses in 2026</h3>
+<p class="achievement-desc">SIGHT Day Congress · CSTAM 3.0 · Sustainable &amp; Resilient Cities · TSYP 14</p>
 </div>
 <div class="achievement-card fade-in-up stagger-3">
 <span class="icon-badge"><svg class="ico" style="width:22px;height:22px"><use href="#i-chart"/></svg></span>
@@ -1956,6 +2417,13 @@ section[id],div[id]{scroll-margin-top:84px;}
 <li>Introduction to Generative AI</li>
 <li>Google Cloud Skills Boost · Aug 2026</li>
 <li>Transformers, model types and hallucination causes</li>
+</ul>
+</div>
+<div class="skill-category fade-in-up stagger-6">
+<h3 class="skill-category-title"><span class="icon-badge alt"><svg class="ico" style="width:22px;height:22px"><use href="#i-git"/></svg></span> LinkedIn — GitHub</h3>
+<ul class="skill-list">
+<li>Learning GitHub</li>
+<li>LinkedIn · Jun 2026</li>
 </ul>
 </div>
 <div class="skill-category fade-in-up stagger-3">
@@ -2029,8 +2497,8 @@ section[id],div[id]{scroll-margin-top:84px;}
 <ul class="skill-list">
 <li>AI governance &amp; responsible AI</li>
 <li>Model documentation &amp; data provenance</li>
-<li>ML-BOM structure</li>
-<li>EU AI Act awareness</li>
+<li>ML-BOM / CycloneDX</li>
+<li>EU AI Act &amp; GDPR</li>
 <li>Risk assessment &amp; intended-use definition</li>
 </ul>
 </div>
@@ -2053,44 +2521,6 @@ section[id],div[id]{scroll-margin-top:84px;}
 <li>Project management</li>
 <li>Innovation strategy &amp; event coordination</li>
 </ul>
-</div>
-</div>
-</section>
-
-<!-- ===================== ABOUT ===================== -->
-<section id="about">
-<div class="section-header fade-in-up">
-<div class="section-label">Background</div>
-<h2 class="section-title">About Me</h2>
-</div>
-<div class="about-content">
-<div class="about-text fade-in-up stagger-1">
-<p>I'm a <strong>Computer Engineering student</strong> and <strong>co-founder of NextVerse</strong>, driven by the intersection of technology, creativity, and innovation. My journey spans game development, AI systems, digital marketing, and web development — always with a focus on building experiences that matter.</p>
-<p><strong>NextVerse</strong> is a student-founded initiative created by passionate IT students with a vision to go beyond the classroom. We see technology as more than a field of study — it's our playground for creativity, innovation, and problem-solving. Across two editions of Bal de Projet we presented three projects and won with all three.</p>
-<p>As <strong>Chairwoman of IEEE SB ESPRIM</strong>, <strong>IEEE SIGHT Ambassador</strong> and <strong>IEEEXtreme 20.0 Student Ambassador</strong>, I contribute to workshops, hackathons, and community events, fostering knowledge sharing and hands-on learning at a national and global level. I'm also gaining experience in AI governance through an internship, which shapes how I think about building systems responsibly.</p>
-<p>I'm currently seeking opportunities to collaborate on innovative projects where technology meets creativity — whether it's building intelligent systems, crafting immersive experiences, or driving digital transformation.</p>
-</div>
-<div class="about-highlights fade-in-up stagger-2">
-<div class="highlight-item">
-<h4 class="highlight-title">Co-founder of NextVerse</h4>
-<p class="highlight-desc">Three projects presented at Bal de Projet, three wins — plus game dev, software projects and hackathons</p>
-</div>
-<div class="highlight-item">
-<h4 class="highlight-title">ESPRIM Engineering Student</h4>
-<p class="highlight-desc">Computer Engineering student with a strong foundation in mathematics, engineering, and innovation</p>
-</div>
-<div class="highlight-item">
-<h4 class="highlight-title">Certified Developer</h4>
-<p class="highlight-desc">Generative AI &amp; Responsible AI (Google Cloud) · Python (GoMyCode) · C &amp; Python (IEEE)</p>
-</div>
-<div class="highlight-item">
-<h4 class="highlight-title">IEEE Chairwoman &amp; Ambassador</h4>
-<p class="highlight-desc">Leading innovation initiatives, organizing hackathons, and promoting humanitarian tech solutions</p>
-</div>
-<div class="highlight-item">
-<h4 class="highlight-title">Freelance Experience</h4>
-<p class="highlight-desc">Delivered digital marketing &amp; content creation services for multiple local businesses</p>
-</div>
 </div>
 </div>
 </section>
@@ -2134,8 +2564,8 @@ section[id],div[id]{scroll-margin-top:84px;}
 </div>
 </div>
 <div class="contact-actions fade-in-up stagger-2">
-<a href="https://github.com/hanin-bchir/cv-hanin-bchir" target="_blank" class="contact-button primary">
-<svg class="ico" style="width:18px;height:18px"><use href="#i-doc"/></svg><span>View CV on GitHub</span>
+<a href="Hanin_Bchir_CV.pdf" target="_blank" class="contact-button primary">
+<svg class="ico" style="width:18px;height:18px"><use href="#i-doc"/></svg><span>View my CV</span>
 </a>
 <a href="https://www.linkedin.com/in/haninbchir-engineer" target="_blank" class="contact-button">
 <svg class="ico" style="width:18px;height:18px"><use href="#i-link"/></svg><span>LinkedIn Profile</span>
@@ -2160,6 +2590,78 @@ section[id],div[id]{scroll-margin-top:84px;}
 </div>
 </footer>
 
+<!-- ===================== PHONE MENU (bottom of the screen) ===================== -->
+<div class="tabs" id="tabs" role="navigation" aria-label="Quick menu">
+<a href="#home" data-tab="home"><svg class="ico"><use href="#i-home"/></svg>Home</a>
+<a href="#projects" data-tab="projects"><svg class="ico"><use href="#i-code"/></svg>Projects</a>
+<a href="#hackathons" data-tab="hackathons"><svg class="ico"><use href="#i-flag"/></svg>Events</a>
+<a href="#achievements" data-tab="achievements"><svg class="ico"><use href="#i-trophy"/></svg>Awards</a>
+<a href="#contact" data-tab="contact"><svg class="ico"><use href="#i-mail"/></svg>Contact</a>
+</div>
+
+<!-- ===================== INTERNSHIP DETAILS ===================== -->
+<div class="pmodal" id="otkModal" role="dialog" aria-modal="true" aria-labelledby="otkTitle">
+<div class="pmodal-bg" data-close></div>
+<div class="pmodal-box otk-box">
+<button class="pmodal-close" type="button" data-close aria-label="Close"><svg class="ico" style="width:18px;height:18px"><use href="#i-x"/></svg></button>
+<div class="pmodal-scroll">
+<div class="otk otk-full">
+<div class="otk-head">
+<h3 id="otkTitle">AI Governance Framework — EU AI Act Compliance</h3>
+<p class="otk-lead">Most published AI models can't answer basic questions about themselves: what data trained them, who is responsible, what they're safe for. Not because it's hidden — because nobody wrote it down.</p>
+<p>So I built a toolkit that does.</p>
+</div>
+
+<div class="otk-block">
+<h4 class="otk-title">What the toolkit does</h4>
+<ol class="otk-steps">
+<li><span class="icon-badge"><svg class="ico" style="width:22px;height:22px"><use href="#i-doc"/></svg></span><h4>Documents</h4><p>Records each model and the data that trained it.</p></li>
+<li><span class="icon-badge alt"><svg class="ico" style="width:22px;height:22px"><use href="#i-shield"/></svg></span><h4>Scores</h4><p>Measures how much of that is actually verifiable.</p></li>
+<li><span class="icon-badge cool"><svg class="ico" style="width:22px;height:22px"><use href="#i-link"/></svg></span><h4>Maps</h4><p>Turns it into an interactive knowledge graph.</p></li>
+<li><span class="icon-badge warm"><svg class="ico" style="width:22px;height:22px"><use href="#i-scale"/></svg></span><h4>Evaluates</h4><p>Checks coverage against the EU AI Act, article by article.</p></li>
+</ol>
+<p class="otk-status">Every value carries a status: <span>Verified</span><span>Extracted</span><span>Proposed</span><span class="miss">Missing</span> A missing field always names who must supply it.</p>
+</div>
+
+<div class="otk-block otk-two">
+<div>
+<h4 class="otk-title">What I measured</h4>
+<div class="otk-chart">
+<h5>Verified documentation coverage</h5>
+<div class="otk-bar"><span>Written afterwards</span><div class="otk-track"><i class="a" style="width:40%"></i></div><b>40%</b></div>
+<div class="otk-bar"><span>Captured during training</span><div class="otk-track"><i class="b" style="width:70%"></i></div><b>70%</b></div>
+<h5>Data provenance</h5>
+<div class="otk-bar"><span>Written afterwards</span><div class="otk-track"><i class="a" style="width:0%"></i></div><b>0%</b></div>
+<div class="otk-bar"><span>Captured during training</span><div class="otk-track"><i class="b" style="width:100%"></i></div><b>100%</b></div>
+</div>
+<p class="otk-note">Provenance stayed at 0 across every public model I tested. The lesson: document while you train, not after.</p>
+</div>
+<div>
+<div class="otk-figs">
+<div><b>51%</b><span>of governance criteria can be automated. The legal ones, like consent and lawful basis, never can.</span></div>
+<div><b>421</b><span>regression tests protect the toolkit.</span></div>
+</div>
+<h4 class="otk-title" style="margin-top:1.8rem">What I learned</h4>
+<p>Nearly every defect I found produced a confident wrong answer rather than a crash, and all of them lived in the seams between components. Running the tests on a different operating system surfaced five more that had all been reported as fixed.</p>
+<p>I also built web scraping alongside the official API and measured one against the other: it overlaps, but never exceeds.</p>
+</div>
+</div>
+
+<div class="otk-block">
+<div class="otk-tags"><span>Python</span><span>EU AI Act</span><span>GDPR</span><span>ML-BOM / CycloneDX</span><span>Federated learning</span><span>TypeScript contracts</span></div>
+</div>
+
+<div class="otk-rec">
+<span class="icon-badge warm"><svg class="ico" style="width:22px;height:22px"><use href="#i-medal"/></svg></span>
+<div><h4>Recommended by Nadia Znassi, PhD</h4>
+<p>Founder &amp; CEO of Otaksa, Paris, and my internship supervisor. Letter of recommendation available on request.</p></div>
+<a href="https://www.linkedin.com/in/nadia-z-23a297359/" target="_blank" rel="noopener">See her LinkedIn</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
 <!-- ===================== PROJECT MODAL ===================== -->
 <div class="pmodal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
 <div class="pmodal-bg" data-close></div>
@@ -2171,9 +2673,11 @@ section[id],div[id]{scroll-margin-top:84px;}
 <h3 id="pmTitle"></h3>
 <div class="pmodal-meta" id="pmMeta"></div>
 <div id="pmStatus"></div>
+<div id="pmVideo"></div>
 <p id="pmDesc"></p>
 <ul id="pmList"></ul>
 <div class="project-tech" id="pmTech"></div>
+<button type="button" class="pm-next" id="pmNext"></button>
 </div>
 </div>
 </div>
@@ -2182,15 +2686,39 @@ section[id],div[id]{scroll-margin-top:84px;}
 <!-- ===================== SCRIPTS ===================== -->
 <script>
 /* ---------- PROJECT DATA ---------- */
+/* To add a video to a project, paste its YouTube link in VIDEOS below, between the quotes.
+   A small .mp4 file placed in this folder also works: write its file name instead. */
+const VIDEOS = {
+  wino:     'https://www.youtube.com/watch?v=EYyPVWLkhFM',
+  neuro:    'https://www.youtube.com/watch?v=YYsCpuJleSs',
+  yalla:    'https://www.youtube.com/watch?v=pwSahU-qqAg',
+  hj:       'https://www.youtube.com/watch?v=vunpsZwtgi8',
+  aigov:    '',
+  sakani:   '',
+  savi:     '',
+  trashbot: '',
+  movie:    '',
+  social:   '',
+  liama:    'https://www.youtube.com/playlist?list=UUuYsMGILGXEHQ0zWtksVoPQ'
+};
+const isFile = v => /\.(mp4|webm)$/i.test(v);
+/* turns any YouTube link (video, short link or playlist) into its player address */
+function playerUrl(v){
+  const id=(v.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1], list=(v.match(/list=([\w-]+)/)||[])[1];
+  const base='https://www.youtube-nocookie.com/embed/';
+  return id ? base+id+'?rel=0' : list ? base+'videoseries?list='+list : '';
+}
+/* YouTube's player needs a real website: a file opened from a folder, or a preview that blocks it, shows the cover and a link */
+let playerBlocked = location.protocol==='file:';
 const PROJECTS = [
  {id:'aigov', cat:['ai'], img:'project-aigov.jpg', flag:null,
-  title:'AI Model Documentation &amp; Governance',
-  hook:'ML-BOM and EU AI Act documentation for a real deployed model',
-  role:'Role: AI Governance Intern | Otaksa',
-  short:'Documenting an AI model by hand — architecture, data provenance, limitations and permitted use.',
-  desc:'Most AI systems run without proper oversight because documentation is invisible work with no immediate reward. This project treats it as the deliverable rather than the afterthought.',
-  points:['Model architecture and component inventory following ML-BOM structure','Training-data provenance, licensing and known gaps','Documented limitations, failure modes and the causes of hallucination','Intended-use and prohibited-use definition with accountability ownership','Mapping documentation requirements to EU AI Act obligations'],
-  tech:['AI Governance','Responsible AI','EU AI Act','ML-BOM','Documentation']},
+  title:'AI Governance Framework — EU AI Act Compliance',
+  hook:'A toolkit that finds out what an AI model can prove about itself',
+  role:'Role: AI Governance Intern | Otaksa, French startup',
+  short:'Documents models and their training data, scores what is verifiable, and checks it against the EU AI Act article by article.',
+  desc:'Most published AI models can\'t say what data trained them, who is responsible, or what they\'re safe for. This toolkit writes it down. Every value is marked verified, extracted, proposed or missing, and a missing field always names who must supply it.',
+  points:['Interactive knowledge graph of models and their training data','Documenting afterwards plateaus at 40% verified coverage; capturing during training reaches 70%','Data provenance: 0% on every public model tested, 100% when captured during training','51% of governance criteria can be automated; the legal ones never can','421 regression tests'],
+  tech:['Python','EU AI Act','GDPR','ML-BOM / CycloneDX','Federated learning','TypeScript contracts']},
 
  {id:'wino', cat:['award','ai','web'], img:'project-driving-school.jpg', flag:'1st · Bal de Projet',
   title:'WINO — AI-Powered Driving School Platform',
@@ -2207,7 +2735,7 @@ const PROJECTS = [
   role:'Role: Game Developer &amp; Creative Lead | Team: NextVerse',
   short:'A 2D game written from scratch in C with SDL 1.2 — no engine, no shortcuts.',
   desc:'Immersive pixel-art environments, custom game mechanics, collision detection and narrative-driven level design — all hand-built. NEURO won our first Bal de Projet, then swept its category at Game Day.',
-  points:['1st place — Bal de Projet (first edition entered)','Best Video Game — GD3 Monastir','1st place — National Game Development Challenge','Best Video Game Trailer Award'],
+  points:['1st place — Bal de Projet, 12th edition (2025)','Best Video Game — GD3 Monastir, January 2025','2nd place, Best Overall Project — GD3 Monastir','1st place — BAL national finals in Tunis, May 2025','Best Video Game Trailer Award'],
   tech:['C','SDL 1.2','Pixel Art','Game Design','Videography']},
 
  {id:'yalla', cat:['award','web'], img:'project-yallabuy.jpg', flag:'1st · Bal de Projet',
@@ -2220,7 +2748,7 @@ const PROJECTS = [
   tech:['PHP','JavaScript','MVC','HTML/CSS','Git']},
 
  {id:'hj', cat:['ai','web','impact'], img:'project-hj-medical.jpg', flag:null,
-  title:'H.J — Medical Communication Platform',
+  title:'SAMAA (H.J) — Medical Communication Platform',
   hook:'Breaking barriers between deaf patients and healthcare professionals',
   role:'Role: Full-Stack Developer &amp; UX Designer | Hackathon Project',
   short:'Letting deaf patients and doctors in Tunisia understand each other without a third person in the room.',
@@ -2264,26 +2792,35 @@ const PROJECTS = [
   points:['Custom filtering and ranking algorithms','Mood, genre, release date and rating inputs','Direct links to trailers'],
   tech:['Python','Algorithms','CLI Design','Data Structures']},
 
- {id:'social', cat:['web'], img:'project-digital-content.jpg', flag:null,
+ {id:'social', cat:['web','creative'], img:'project-digital-content.jpg', flag:null,
   title:'Digital Content &amp; Social Media',
   hook:'Creative work driving measurable business growth',
   role:'Role: Digital Media Manager | Clients: Chic Chicken &amp; others',
   short:'Doubled a client\'s sales in one week. 74K+ views, 3.3K+ followers grown.',
   desc:'End-to-end campaigns for local businesses: poster design, video production, content strategy and community management.',
-  points:['Doubled a client\'s sales in just 1 week','74K+ Instagram views generated','3.3K+ followers grown across managed accounts','Automated messaging and menu optimisation'],
-  tech:['Poster Design','Video Editing','Content Strategy','Meta Business']}
+  points:['Doubled a client\'s sales in just 1 week','74K+ Instagram and 26.9K Facebook views generated','3.3K+ followers grown across managed accounts','Automated messaging and menu optimisation'],
+  tech:['Poster Design','Video Editing','Content Strategy','Meta Business']},
+
+ {id:'liama', cat:['creative'], img:'project-liama.png', logo:true, flag:null,
+  title:'Liama — Podcast Trailers &amp; Videos',
+  hook:'Turning raw Zoom discussions into polished episodes',
+  role:'Role: Video Editor &amp; Animator | Freelance',
+  short:'Ten podcast trailers and five full-length videos for a society of 150+ active members working across the Arab world.',
+  desc:'A freelance collaboration from July to September 2025 with Liama, which works with professionals and organizations across the Arab world on educational topics.',
+  points:['10 trailers for the podcast episodes','5 full-length videos with tailored intros and outros','Animated video that earned strong feedback from Liama\'s international partners, ATU and A.C.A.T.C'],
+  tech:['Video Editing','Animation','Storytelling','Motion']}
 ];
 
 /* ---------- RENDER PROJECTS ---------- */
 const grid = document.getElementById('projectsGrid');
 grid.innerHTML = PROJECTS.map((p,i)=>`
-<div class="project-card fade-in-up stagger-${(i%2)+1}" data-cat="${p.cat.join(' ')}" data-id="${p.id}" tabindex="0" role="button" aria-label="Open ${p.title}">
-  <div class="project-gallery">
-    ${p.stage?`<span class="stage-ribbon">${p.stage}</span>`:''}
-    ${p.flag?`<span class="win-ribbon"><svg class="ico" style="width:12px;height:12px"><use href="#i-medal"/></svg>${p.flag}</span>`:''}
+<div class="project-card${p.img?'':' no-pic'} fade-in-up stagger-${(i%2)+1}" data-cat="${p.cat.join(' ')}" data-id="${p.id}" tabindex="0" role="button" aria-label="Open ${p.title}">
+  ${p.img?`<div class="project-gallery${p.logo?' logo':''}">
     <img src="${p.img}" alt="${p.title}" class="project-image" loading="lazy">
-  </div>
+  </div>`:''}
   <div class="project-content">
+    ${p.flag?`<span class="win-ribbon"><svg class="ico" style="width:12px;height:12px"><use href="#i-medal"/></svg>${p.flag}</span>`:''}
+    ${p.stage?`<span class="stage-ribbon">${p.stage}</span>`:''}
     <div class="project-header"><div>
       <h3 class="project-title">${p.title}</h3>
       <p class="project-hook">${p.hook}</p>
@@ -2291,9 +2828,51 @@ grid.innerHTML = PROJECTS.map((p,i)=>`
     <p class="project-role">${p.role}</p>
     <p class="project-description">${p.short}</p>
     <div class="project-tech">${p.tech.slice(0,4).map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
-    <span class="project-open">Open project <span class="arw">→</span></span>
+    <div class="project-actions">
+      ${VIDEOS[p.id]?'<span class="project-play">▶ Watch video</span>':''}
+      <span class="project-open">Open project <span class="arw">→</span></span>
+    </div>
   </div>
 </div>`).join('');
+
+/* ---------- WHOLE PICTURES: give each frame a blurred copy of its own image ---------- */
+function frame(img){ const h=img.parentElement; h.classList.add('whole'); h.style.setProperty('--pic',`url("${img.getAttribute('src')}")`); }
+document.querySelectorAll('.project-gallery img,.timeline-card-img img,.lv-card-img img,.sight-hero-img img').forEach(frame);
+
+/* ---------- EVENTS: year headings, and tap to open on phones ---------- */
+{
+  let year='';
+  document.querySelectorAll('#timeline .timeline-item').forEach(item=>{
+    const card=item.querySelector('.timeline-card'), title=item.querySelector('.timeline-card-title').textContent;
+    const y=(item.querySelector('.timeline-date').textContent.match(/\d{4}/)||[''])[0];
+    if(y!==year){ item.dataset.year=y; year=y; }
+    const b=document.createElement('button'); b.type='button'; b.className='ev-more'; card.appendChild(b);
+    const label=()=>{ const o=item.classList.contains('open'); b.setAttribute('aria-expanded',o); b.setAttribute('aria-label',(o?'Close ':'Open ')+title); };
+    label();
+    card.addEventListener('click',()=>{ if(!matchMedia('(max-width:700px)').matches) return; item.classList.toggle('open'); label(); });
+  });
+}
+
+/* ---------- PHONES: press to open ---------- */
+{
+  const phone=matchMedia('(max-width:700px)');
+  document.querySelectorAll('.role-card,.skill-category').forEach(card=>{
+    const title=card.querySelector('.role-name,.skill-category-title'), list=card.querySelectorAll('li');
+    card.classList.add('fold');
+    if(card.matches('.skill-category')){ const p=document.createElement('p'); p.className='fold-prev'; p.textContent=[...list].map(l=>l.textContent).join(', '); title.after(p); }
+    const b=document.createElement('button'); b.type='button'; b.className='ev-more'; card.appendChild(b);
+    const label=()=>{ const o=card.classList.contains('open'); b.setAttribute('aria-expanded',o); b.setAttribute('aria-label',(o?'Close ':'Open ')+title.textContent.trim()); };
+    label();
+    card.addEventListener('click',e=>{ if(!phone.matches||e.target.closest('a')) return; card.classList.toggle('open'); label(); });
+  });
+  const more=(box,after,open,close)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='see-more'; b.textContent=open; b.setAttribute('aria-expanded','false'); after.after(b);
+    b.addEventListener('click',()=>{ const o=box.classList.toggle('all'); b.textContent=o?close:open; b.setAttribute('aria-expanded',o); if(!o) box.scrollIntoView({block:'start',behavior:'auto'}); });
+  };
+  const sight=document.querySelector('.sight-inner'); more(sight,sight.lastElementChild,'Read more about this role','Show less');
+  document.querySelectorAll('.lv-card-body').forEach(c=>more(c,c.querySelector('p'),'Read more','Show less'));
+  const wins=document.querySelector('.achievements-grid'); more(wins,wins,`See all ${wins.children.length} achievements`,'Show fewer');
+}
 
 /* ---------- FILTERS ---------- */
 document.querySelectorAll('.filter-btn').forEach(btn=>{
@@ -2311,9 +2890,39 @@ document.querySelectorAll('.filter-btn').forEach(btn=>{
 
 /* ---------- MODAL ---------- */
 const pmodal=document.getElementById('pmodal');
+let openId=null;
+function showMedia(p){
+  openId=p.id;
+  const v=VIDEOS[p.id], hero=document.getElementById('pmHero'), url=v&&!isFile(v)?playerUrl(v):'';
+  const plays = v && (isFile(v) || (url && !playerBlocked));
+  hero.classList.toggle('has-video',!!plays); hero.classList.toggle('whole',!plays&&!!p.img); hero.style.setProperty('--pic',p.img?`url("${p.img}")`:'none');
+  hero.style.display = plays||p.img ? '' : 'none'; hero.classList.toggle('logo',!plays&&!!p.logo); pmodal.classList.toggle('no-hero',!plays&&!p.img);
+  hero.innerHTML = !plays ? (p.img?`<img src="${p.img}" alt="${p.title}">`:'')
+    : isFile(v) ? `<video class="pm-video" src="${v}" controls playsinline preload="metadata"></video>`
+    : `<iframe class="pm-video" src="${url}" title="Video: ${p.title}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  document.getElementById('pmVideo').innerHTML = v && !isFile(v)
+    ? `<a class="pm-watch" href="${v}" target="_blank" rel="noopener">${plays?'Open on YouTube':'▶ Watch on YouTube'}</a>` : '';
+}
+document.addEventListener('securitypolicyviolation',e=>{
+  if(!/^(frame|child|default)-src/.test(e.effectiveDirective||e.violatedDirective)) return;
+  playerBlocked=true; const p=PROJECTS.find(x=>x.id===openId); if(p) showMedia(p);
+});
+/* the phone's Back button closes an open window instead of leaving the site */
+function winOpened(){ try{ history.scrollRestoration='manual'; if(!(history.state&&history.state.win)) history.pushState({win:1},''); }catch(e){} }
+function winClosed(){ try{ if(history.state&&history.state.win) history.back(); }catch(e){} }
+window.addEventListener('popstate',()=>{ closeProject(); closeOtk(); });
+/* internship window */
+const otkModal=document.getElementById('otkModal');
+let otkFrom=null;
+function openOtk(from){ otkFrom=from||null; otkModal.querySelector('.pmodal-scroll').scrollTop=0; otkModal.classList.add('open'); lockScroll(); winOpened(); otkModal.querySelector('.pmodal-close').focus({preventScroll:true}); }
+function closeOtk(){ if(!otkModal.classList.contains('open')) return; otkModal.classList.remove('open'); unlockScroll(); winClosed(); if(otkFrom) otkFrom.focus({preventScroll:true}); }
+document.getElementById('otkCard').addEventListener('click',()=>openOtk(document.getElementById('otkOpen')));
+otkModal.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) closeOtk(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeOtk(); });
 function openProject(id){
+  if(id==='aigov') return openOtk(document.querySelector('.project-card[data-id="aigov"]'));
   const p=PROJECTS.find(x=>x.id===id); if(!p) return;
-  document.getElementById('pmHero').innerHTML=`<img src="${p.img}" alt="${p.title}">`;
+  showMedia(p);
   document.getElementById('pmTitle').innerHTML=p.title;
   document.getElementById('pmMeta').innerHTML=p.role.replace('Role: ','');
   document.getElementById('pmStatus').innerHTML = p.stage
@@ -2322,7 +2931,9 @@ function openProject(id){
   document.getElementById('pmList').innerHTML=p.points.map(t=>`<li>${t}</li>`).join('');
   document.getElementById('pmTech').innerHTML=p.tech.map(t=>`<span class="tech-tag">${t}</span>`).join('');
   const sc=pmodal.querySelector('.pmodal-scroll'); if(sc) sc.scrollTop=0;
-  pmodal.classList.add('open'); lockScroll();
+  const shown=PROJECTS.filter(x=>!document.querySelector(`.project-card[data-id="${x.id}"]`).classList.contains('is-hidden')&&x.id!=='aigov'), nx=shown[(shown.indexOf(p)+1)%shown.length], nb=document.getElementById('pmNext');
+  nb.hidden=!nx||nx===p; if(nx){ nb.innerHTML='Next: '+nx.title.split(' — ')[0]; nb.onclick=()=>openProject(nx.id); }
+  pmodal.classList.add('open'); lockScroll(); winOpened();
 }
 /* iOS-safe body scroll lock: freezing the page prevents the sheet
    from appearing shifted when the browser toolbar collapses. */
@@ -2355,7 +2966,8 @@ function unlockScroll(){
 }
 function closeProject(){
   if(!pmodal.classList.contains('open')) return;
-  pmodal.classList.remove('open'); unlockScroll();
+  document.getElementById('pmHero').innerHTML=''; openId=null; /* stops a playing video */
+  pmodal.classList.remove('open'); unlockScroll(); winClosed();
 }
 grid.addEventListener('click',e=>{const c=e.target.closest('.project-card');if(c)openProject(c.dataset.id);});
 grid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.project-card');if(c){e.preventDefault();openProject(c.dataset.id);}}});
@@ -2419,6 +3031,8 @@ function onScroll(){
   let current=sections[0]?sections[0].id:'';
   sections.forEach(s=>{if(y>=s.offsetTop-150)current=s.id;});
   navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
+  const tab=['internship','now'].includes(current)?'home':current;
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
 }
 window.addEventListener('scroll',onScroll,{passive:true});
 window.addEventListener('resize',onScroll,{passive:true});
