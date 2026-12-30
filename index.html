@@ -1693,6 +1693,51 @@ section[id],div[id]{scroll-margin-top:84px;}
 .project-card.no-pic{grid-column:1/-1;}
 .pmodal.no-hero .pmodal-body h3{padding-right:3.4rem;}
 @media (max-width:700px){.project-card.no-pic{display:block;}.project-card.no-pic.is-hidden{display:none;}.no-pic .project-content{padding:1rem 1.1rem 1.1rem;}}
+
+/* ============================================================
+   COMPUTER — bigger text, shorter page, and the ring that follows the mouse
+   (nothing here applies to phones)
+   ============================================================ */
+@media (min-width:1025px){
+  section{padding-top:5.2rem;padding-bottom:5.2rem;}
+  .hero{padding-bottom:0;}
+  /* small labels: one readable font and size */
+  .section-label,.role-org,.role-when,.timeline-date,.filter-btn,.bdp-eyebrow,.bdp-when,.bdp-lab,.pmodal-meta,.contact-label,.win-ribbon,.stage-ribbon,.tech-tag,.hero-tag,.hero-below .hero-tag,.timeline-badge,.lv-role-badge,.sight-badge,.sight-value-tag{font-family:'Outfit',sans-serif;letter-spacing:0;text-transform:none;font-weight:600;}
+  .section-label,.bdp-eyebrow{font-size:1.1rem;color:#7e22ce;}
+  .role-org,.timeline-date{font-size:1rem;color:#7e22ce;}
+  .role-when,.filter-btn,.bdp-when,.contact-label,.pmodal-meta,.hero-tag,.hero-below .hero-tag{font-size:.95rem;}
+  .bdp-when{color:#be185d;}.bdp-lab{font-size:.9rem;}.contact-label{color:var(--text-secondary);}
+  .tech-tag,.win-ribbon,.stage-ribbon,.timeline-badge,.lv-role-badge,.sight-badge,.sight-value-tag{font-size:.9rem;}
+  .tech-tag{color:#6b21a8;}
+  .roles-done .role-when{font-size:.95rem;}.project-content .win-ribbon,.project-content .stage-ribbon{font-size:.9rem;font-family:'Outfit',sans-serif;}
+  .project-role{font-size:.95rem;color:var(--text-secondary);}nav ul li a.active{color:#7e22ce;}[data-theme="dark"] nav ul li a.active{color:#d8b4fe;}.project-hook{font-size:1rem;color:#be185d;}
+  .role-list li,.skill-list li,.achievement-desc,.timeline-card-body p,.sight-card p,.bdp-win p,.project-description{font-size:1rem;line-height:1.55;}
+  .achievement-title,.sight-card h4,.sight-card h3{font-size:1rem;}
+  .impact-label{font-size:1rem;}
+  [data-theme="dark"] :is(.section-label,.bdp-eyebrow,.role-org,.timeline-date,.tech-tag){color:#d8b4fe;}
+  [data-theme="dark"] :is(.project-hook,.bdp-when){color:#fda4af;}
+  /* grids without holes */
+  .projects-grid{max-width:1280px;margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);gap:1.6rem;}
+  .project-title{font-size:1.12rem;line-height:1.35;}
+  #skills .skills-grid,#certifications .skills-grid{grid-template-columns:repeat(3,1fr);}
+  /* events: both sides fill up, in order along the line */
+  .timeline .timeline-item{pointer-events:none;margin-bottom:0;}
+  .timeline .timeline-card{pointer-events:auto;}
+  .timeline .timeline-card .timeline-card-img img{height:250px;max-height:none;}
+}
+@media (min-width:1025px) and (max-width:1200px){.projects-grid{grid-template-columns:1fr 1fr;}}
+
+/* the ring of the photo, around the mouse */
+.ring-cur,.ring-say{position:fixed;left:0;top:0;z-index:99999;pointer-events:none;opacity:0;transition:opacity .25s;}
+.ring-cur.show{opacity:1;}
+.ring-cur i{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;border:2px solid #d767b8;transition:transform .25s cubic-bezier(.2,.8,.3,1),background .25s;}
+.ring-cur b{position:absolute;left:-17px;top:-17px;width:34px;height:34px;transition:transform .25s cubic-bezier(.2,.8,.3,1);}
+.ring-cur b::after{content:'';position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 1px,#fb7185 0 3.4px,transparent 4px);animation:orbit 4s linear infinite;}
+.ring-cur.on i{transform:scale(1.5);background:rgba(215,103,184,.13);}.ring-cur.on b{transform:scale(1.5);}
+.ring-cur.down i{transform:scale(.8);}.ring-cur.down b{transform:scale(.8);}
+.ring-say{padding:.3rem .8rem;border-radius:20px;background:#5b21b6;color:#fff;font:600 .92rem 'Outfit',sans-serif;white-space:nowrap;}
+.ring-say.show{opacity:1;}
+@media print{.ring-cur,.ring-say{display:none;}}
 </style>
 </head>
 <body>
@@ -3043,6 +3088,53 @@ const io=new IntersectionObserver(entries=>{
   entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});
 },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.fade-in-up').forEach(el=>io.observe(el));
+
+/* ---------- EVENTS ON COMPUTERS: each card moves up into the free space on its side ---------- */
+(function(){
+  const items=[...document.querySelectorAll('#timeline .timeline-item')], wide=matchMedia('(min-width:1025px)');
+  function lay(){
+    items.forEach(i=>i.style.marginTop='');
+    if(!wide.matches) return;
+    const h=items.map(i=>i.offsetHeight), side=[0,0]; let top=0, end=0;
+    items.forEach((it,n)=>{
+      const y=n?Math.max(side[n%2],top+110):0;      /* never above the event before it */
+      it.style.marginTop=(y-end)+'px'; end=y+h[n]; top=y; side[n%2]=end+34;
+    });
+    const last=Math.max(...side); items[items.length-1].parentElement.style.minHeight=last+'px';
+  }
+  lay(); addEventListener('resize',lay); wide.addEventListener('change',lay); addEventListener('load',lay);
+  if(document.fonts) document.fonts.ready.then(lay);
+})();
+
+/* ---------- THE RING THAT FOLLOWS THE MOUSE (computers only; the normal pointer stays) ---------- */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const ring=document.createElement('div'), say=document.createElement('div');
+  ring.className='ring-cur'; ring.innerHTML='<i></i><b></b>'; say.className='ring-say';
+  ring.setAttribute('aria-hidden','true'); say.setAttribute('aria-hidden','true'); document.body.append(ring,say);
+  let mx=0,my=0,x=0,y=0,run=false;
+  function step(){
+    x+=(mx-x)*.22; y+=(my-y)*.22;
+    ring.style.transform=`translate(${x}px,${y}px)`;
+    say.style.transform=`translate(${Math.min(x+34,innerWidth-say.offsetWidth-12)}px,${Math.min(y+26,innerHeight-44)}px)`;
+    if(Math.abs(mx-x)+Math.abs(my-y)>.2) requestAnimationFrame(step); else run=false;
+  }
+  function over(t){
+    const hit=t&&t.closest&&t.closest('a,button,.project-card,.otk-card');
+    const word=!hit?'':t.closest('.project-play')?'Watch video':t.closest('.project-card,.otk-card')?'See details':'';
+    ring.classList.toggle('on',!!hit); if(word) say.textContent=word; say.classList.toggle('show',!!word);
+  }
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    if(!ring.classList.contains('show')){x=mx;y=my;ring.classList.add('show');}
+    over(e.target); if(!run){run=true;requestAnimationFrame(step);}
+  },{passive:true});
+  document.addEventListener('mousedown',()=>ring.classList.add('down')); document.addEventListener('mouseup',()=>ring.classList.remove('down'));
+  let wait=false; const again=()=>{if(wait||!ring.classList.contains('show'))return;wait=true;requestAnimationFrame(()=>{wait=false;over(document.elementFromPoint(mx,my));});};
+  document.addEventListener('scroll',again,{passive:true,capture:true}); document.addEventListener('click',()=>setTimeout(again,60)); document.addEventListener('keyup',again);
+  const hide=()=>{ring.classList.remove('show');say.classList.remove('show');};
+  document.documentElement.addEventListener('mouseleave',hide);
+  document.addEventListener('mouseover',e=>{if(e.target.tagName==='IFRAME') hide();});
+}
 
 /* ---------- IMAGE FALLBACK ---------- */
 document.addEventListener('error',e=>{
